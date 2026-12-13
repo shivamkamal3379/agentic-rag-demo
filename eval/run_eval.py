@@ -85,15 +85,24 @@ def retrieval_ablation(with_rewrite: bool = True) -> dict:
         from core.llm import get_llm
 
         llm = get_llm(s)
-        nodes = AgentNodes(llm, retriever, s.model_copy(update={"use_query_rewrite": True}))
+        nodes = AgentNodes(
+            llm,
+            retriever,
+            s.model_copy(update={"use_query_rewrite": True, "rewrite_keep_original": False}),
+        )
         planned, lat = [], []
         for r in rows:
             t0 = time.perf_counter()
             out = nodes.router({"messages": [HumanMessage(r["question"])]})
             lat.append((time.perf_counter() - t0) * 1000)
             planned.append(out["queries"] or [r["question"]])  # non-docs route -> raw question
-        name = "hybrid + rerank + query rewrite (default pipeline)"
+        name = "hybrid + rerank + query rewrite, rewrite replaces question"
         configs[name], queries[name], searcher[name] = base, planned, retriever
+        name = "hybrid + rerank + question + rewrite + sub-queries (default pipeline)"
+        with_original = [
+            list(dict.fromkeys([r["question"], *qs])) for r, qs in zip(rows, planned, strict=True)
+        ]
+        configs[name], queries[name], searcher[name] = base, with_original, retriever
         rewrite_meta = {"llm": s.llm_model, "rewrite_latency_ms_p50": M.percentile(lat, 50)}
 
     summary, per_q = {}, {}

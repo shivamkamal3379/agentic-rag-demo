@@ -94,7 +94,9 @@ class AgentNodes:
         }
         if d.route == "docs":
             if self.s.use_query_rewrite and d.search_query.strip():
-                update["queries"] = [d.search_query, *d.sub_queries[:2]]
+                rewritten = [d.search_query, *d.sub_queries[:2]]
+                keep = [question] if self.s.rewrite_keep_original else []
+                update["queries"] = list(dict.fromkeys(keep + rewritten))
             else:
                 update["queries"] = [question]
         elif d.route == "tool":
@@ -157,7 +159,7 @@ class AgentNodes:
             system += f"\n\nA previous draft contained unsupported claims; do not repeat them: {state['feedback']}"
         user = (
             f"Sources:\n\n{format_sources(docs)}\n\n"
-            f"Question: {state['question']}\n(Search query used: {state['queries'][0]})"
+            f"Question: {state['question']}\n(Search queries used: {'; '.join(state['queries'])})"
         )
         answer = self.llm.complete([SystemMessage(system), HumanMessage(user)]).strip()
         return {"answer": answer, "gen_attempts": state.get("gen_attempts", 0) + 1}

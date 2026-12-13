@@ -1,0 +1,3483 @@
+{
+ "kind": "retrieval",
+ "timestamp": "20261213-101615",
+ "n": 40,
+ "settings": {
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "candidates": 30,
+  "rerank_top_n": 10,
+  "rerank_fusion": true,
+  "rrf_k": 60,
+  "llm": "claude-haiku-5-5",
+  "rewrite_latency_ms_p50": 3587.3842000000877
+ },
+ "summary": {
+  "dense only": {
+   "hit@1": 0.75,
+   "hit@3": 0.875,
+   "hit@5": 0.9,
+   "MRR@10": 0.8229166666666666,
+   "section_hit@5": 0.75,
+   "multi_hop_doc_recall@5": 0.6666666666666666,
+   "latency_ms_p50": 23.393099996610545,
+   "latency_ms_p95": 26.303599996026605
+  },
+  "BM25 only": {
+   "hit@1": 0.675,
+   "hit@3": 0.825,
+   "hit@5": 0.875,
+   "MRR@10": 0.7711111111111111,
+   "section_hit@5": 0.85,
+   "multi_hop_doc_recall@5": 0.75,
+   "latency_ms_p50": 5.024599988246337,
+   "latency_ms_p95": 8.841300004860386
+  },
+  "hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@3": 0.9,
+   "hit@5": 0.975,
+   "MRR@10": 0.8733333333333333,
+   "section_hit@5": 0.875,
+   "multi_hop_doc_recall@5": 0.7916666666666666,
+   "latency_ms_p50": 31.183999992208555,
+   "latency_ms_p95": 36.541700013913214
+  },
+  "hybrid + rerank (bge-reranker-base, top 30, replaces order)": {
+   "hit@1": 0.75,
+   "hit@3": 0.9,
+   "hit@5": 0.925,
+   "MRR@10": 0.8270833333333333,
+   "section_hit@5": 0.875,
+   "multi_hop_doc_recall@5": 0.7916666666666666,
+   "latency_ms_p50": 12672.004000007291,
+   "latency_ms_p95": 12884.250300005078
+  },
+  "hybrid + rerank (default: MiniLM-L6, top 10, fused)": {
+   "hit@1": 0.825,
+   "hit@3": 0.925,
+   "hit@5": 0.95,
+   "MRR@10": 0.8770833333333333,
+   "section_hit@5": 0.85,
+   "multi_hop_doc_recall@5": 0.7916666666666666,
+   "latency_ms_p50": 701.9790000049397,
+   "latency_ms_p95": 793.0639999976847
+  },
+  "hybrid + rerank + query rewrite (default pipeline)": {
+   "hit@1": 0.575,
+   "hit@3": 0.925,
+   "hit@5": 0.975,
+   "MRR@10": 0.7452380952380953,
+   "section_hit@5": 0.875,
+   "multi_hop_doc_recall@5": 0.7083333333333334,
+   "latency_ms_p50": 1273.2037999958266,
+   "latency_ms_p95": 2183.2541000039782
+  }
+ },
+ "per_question": {
+  "dense only": [
+   {
+    "id": "q001",
+    "queries": [
+     "What version of langgraph do I need to attach a typed schema to interrupt() for resume values, and if I pass a plain JSON Schema dict instead, are resume values validated?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::002",
+     "langgraph/interrupts::000",
+     "langgraph/interrupts::001",
+     "langgraph/backward-compatibility::000",
+     "langchain/human-in-the-loop::004"
+    ]
+   },
+   {
+    "id": "q002",
+    "queries": [
+     "I want the fastest checkpointing for a long-running graph and can live with losing intermediate progress if the process crashes. Which durability setting should I pass?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/checkpointers::008",
+     "langgraph/checkpointers::000",
+     "langgraph/checkpointers::009",
+     "langgraph/use-subgraphs::011",
+     "langgraph/persistence::000"
+    ]
+   },
+   {
+    "id": "q003",
+    "queries": [
+     "My Postgres checkpointer throws a database error because the thread IDs I generate are very long. What's the limit?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/persistence::001",
+     "langgraph/add-memory::032",
+     "langgraph/add-memory::024",
+     "langgraph/checkpointers::013",
+     "langgraph/checkpointers::014"
+    ]
+   },
+   {
+    "id": "q004",
+    "queries": [
+     "I'm on Python 3.10 and get_stream_writer() doesn't work inside my async node. Why, and what should I do instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/streaming::015",
+     "langgraph/streaming::006",
+     "langchain/event-streaming::003",
+     "langgraph/graph-api-control-flow::006",
+     "langchain/streaming::003"
+    ]
+   },
+   {
+    "id": "q005",
+    "queries": [
+     "Can I put a per-node timeout on a regular synchronous node function in LangGraph?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/fault-tolerance::005",
+     "langgraph/graph-api-nodes::001",
+     "python/releases/changelog::006",
+     "langgraph/fault-tolerance::004",
+     "langgraph/fault-tolerance::000"
+    ]
+   },
+   {
+    "id": "q006",
+    "queries": [
+     "Can my @tool function take a parameter called `config` or `runtime`?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langchain/models::018",
+     "langchain/tools::009",
+     "langchain/tools::002",
+     "langchain/tools::003",
+     "deepagents/interpreters::005"
+    ]
+   },
+   {
+    "id": "q007",
+    "queries": [
+     "Out of the box, how many times do ChatOpenAI and ChatOllama retry a failed API request?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/models::001",
+     "langgraph/fault-tolerance::000",
+     "deepagents/fault-tolerance::004",
+     "langchain/models::015",
+     "langchain/middleware/built-in::004"
+    ]
+   },
+   {
+    "id": "q008",
+    "queries": [
+     "How do I build a deep agent that has no `task` delegation tool at all?"
+    ],
+    "rank": null,
+    "top5": [
+     "deepagents/overview::006",
+     "deepagents/deep-research::002",
+     "concepts/products::002",
+     "deepagents/customization::000",
+     "deepagents/skills::014"
+    ]
+   },
+   {
+    "id": "q009",
+    "queries": [
+     "If I leave the url field out of an async subagent spec, how does the supervisor communicate with that subagent?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/async-subagents::000",
+     "deepagents/async-subagents::003",
+     "deepagents/async-subagents::001",
+     "deepagents/async-subagents::008",
+     "deepagents/async-subagents::005"
+    ]
+   },
+   {
+    "id": "q010",
+    "queries": [
+     "Did the default output-token cap of the Anthropic chat integration change with LangChain v1, and how do I get the old behavior back?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::010",
+     "python/releases/changelog::008",
+     "python/releases/changelog::000",
+     "python/releases/changelog::009",
+     "python/migrate/langchain-v1::009"
+    ]
+   },
+   {
+    "id": "q011",
+    "queries": [
+     "When a new major version of LangChain/LangGraph is released, what support does the previous major version still get, and for how long?"
+    ],
+    "rank": 1,
+    "top5": [
+     "versioning::001",
+     "python/migrate/langgraph-v1::002",
+     "python/releases/langgraph-v1::001",
+     "release-policy::003",
+     "python/releases/langgraph-v1::000"
+    ]
+   },
+   {
+    "id": "q012",
+    "queries": [
+     "My node invokes the same subgraph twice and fails because that subgraph was compiled with checkpointer=True. I need interrupts inside it but not persistence across calls. What should I do?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/use-subgraphs::011",
+     "langgraph/use-subgraphs::006",
+     "langchain/multi-agent/subagents::009",
+     "langgraph/interrupts::000"
+    ]
+   },
+   {
+    "id": "q013",
+    "queries": [
+     "Is there a property on LangChain/LangGraph exceptions that tells me which documented error code they correspond to?"
+    ],
+    "rank": 1,
+    "top5": [
+     "common-errors::000",
+     "langgraph/overview::000",
+     "langchain/models::015",
+     "langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE::000",
+     "langgraph/fault-tolerance::000"
+    ]
+   },
+   {
+    "id": "q014",
+    "queries": [
+     "How is episodic memory usually implemented for agents in practice?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::003",
+     "deepagents/memory::000",
+     "concepts/memory::001",
+     "deepagents/code/memory-and-skills::000",
+     "deepagents/memory::001"
+    ]
+   },
+   {
+    "id": "q015",
+    "queries": [
+     "I split markdown by headers and then ran RecursiveCharacterTextSplitter on the result, but chunk_overlap seems to have no effect. What am I doing wrong?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/splitters/markdown_header_metadata_splitter::004",
+     "python/integrations/splitters/markdown_header_metadata_splitter::000",
+     "python/integrations/splitters/split_html::004",
+     "python/integrations/splitters/markdown_header_metadata_splitter::003",
+     "python/integrations/splitters/split_html::008"
+    ]
+   },
+   {
+    "id": "q016",
+    "queries": [
+     "If the schema of my langchain-postgres PGVector store changes, is there a way to migrate the existing data?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvector::001",
+     "python/integrations/vectorstores/index::005",
+     "python/integrations/vectorstores/azure_db_for_postgresql::007"
+    ]
+   },
+   {
+    "id": "q017",
+    "queries": [
+     "Which cross-encoder model do the docs suggest as a good multilingual default for reranking with CrossEncoderReranker?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/document_transformers/cross_encoder_reranker::001",
+     "python/integrations/document_transformers/cross_encoder_reranker::000",
+     "python/integrations/embeddings/sentence_transformers::002",
+     "python/integrations/vectorstores/sap_hanavector::007",
+     "python/integrations/document_transformers/cross_encoder_reranker::002"
+    ]
+   },
+   {
+    "id": "q018",
+    "queries": [
+     "Can I time travel back to a point between two nodes inside a subgraph?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::003",
+     "langgraph/use-time-travel::000",
+     "langgraph/graph-api::003",
+     "langchain/frontend/time-travel::000",
+     "langgraph/add-memory::006"
+    ]
+   },
+   {
+    "id": "q019",
+    "queries": [
+     "Can I pass a raw JSON Schema dict directly as response_format to create_agent and let it pick the structured-output strategy?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/structured-output::000",
+     "deepagents/customization::010",
+     "langchain/context-engineering::010",
+     "langchain/context-engineering::011",
+     "langchain/frontend/structured-output::000"
+    ]
+   },
+   {
+    "id": "q020",
+    "queries": [
+     "How do I get the Deep Agents Code CLI to auto-approve routine actions instead of prompting every time, and make that my default?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/approval-modes::000",
+     "deepagents/code/approval-modes::002",
+     "deepagents/code/cli-reference::014",
+     "deepagents/code/quickstart::003",
+     "deepagents/code/cli-reference::000"
+    ]
+   },
+   {
+    "id": "q021",
+    "queries": [
+     "A reviewer wants to deny a side-effecting tool call paused by the HITL middleware. Should I send a 'respond' decision or a 'reject' decision?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/human-in-the-loop::000",
+     "deepagents/human-in-the-loop::001",
+     "langchain/frontend/human-in-the-loop::001",
+     "langchain/human-in-the-loop::006",
+     "concepts/human-in-the-loop::000"
+    ]
+   },
+   {
+    "id": "q022",
+    "queries": [
+     "My deep agent runs code in a sandbox and needs to call an authenticated API. Is it fine to inject the API key into the sandbox as an environment variable?"
+    ],
+    "rank": 6,
+    "top5": [
+     "deepagents/code/credentials::002",
+     "deepagents/code/remote-sandboxes::005",
+     "deepagents/code/configuration::012",
+     "deepagents/code/configuration::003",
+     "deepagents/code/remote-sandboxes::000"
+    ]
+   },
+   {
+    "id": "q023",
+    "queries": [
+     "I keep hitting MODEL_RATE_LIMIT. What does the error guide recommend, and how do I actually throttle requests from a Python chat model?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/fault-tolerance::003",
+     "langchain/errors/MODEL_RATE_LIMIT::000",
+     "langchain/models::001",
+     "langchain/models::015",
+     "langgraph/streaming::013"
+    ]
+   },
+   {
+    "id": "q024",
+    "queries": [
+     "With default settings, will ModelRetryMiddleware retry a call that failed because my API key is invalid, and what does the agent do when the model call ultimately fails?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::004",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::005",
+     "langchain/middleware/built-in::001",
+     "langchain/middleware/built-in::006"
+    ]
+   },
+   {
+    "id": "q025",
+    "queries": [
+     "If I create a deep agent without specifying a backend, will a file it writes in one conversation thread be visible in a different thread?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/backends::001",
+     "deepagents/backends::007",
+     "deepagents/backends::003",
+     "deepagents/going-to-production::005",
+     "python/releases/changelog::007"
+    ]
+   },
+   {
+    "id": "q026",
+    "queries": [
+     "I'm moving off create_react_agent. My code passed `prompt=` and used `HumanInterruptConfig`. What are the replacements?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::002",
+     "deepagents/human-in-the-loop::009",
+     "python/migrate/langchain-v1::003",
+     "langchain/frontend/integrations/assistant-ui::000",
+     "langchain/multi-agent/subagents-personal-assistant::011"
+    ]
+   },
+   {
+    "id": "q027",
+    "queries": [
+     "Two nodes run in parallel and both write the same state key, and LangGraph raises an error. How do I fix it, and could I instead have both nodes return Overwrite for that key?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/graph-api::006",
+     "langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE::000",
+     "langgraph/backward-compatibility::000"
+    ]
+   },
+   {
+    "id": "q028",
+    "queries": [
+     "What's the default recursion limit for a plain LangGraph StateGraph compared with an agent built with create_agent?"
+    ],
+    "rank": null,
+    "top5": [
+     "langgraph/overview::001",
+     "deepagents/code/configuration::014",
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "langgraph/overview::000",
+     "langgraph/graph-api-control-flow::005"
+    ]
+   },
+   {
+    "id": "q029",
+    "queries": [
+     "I got MISSING_CHECKPOINTER, so I passed InMemorySaver to compile(). Now conversations vanish whenever my server restarts. What should I use instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MISSING_CHECKPOINTER::000",
+     "langgraph/add-memory::029",
+     "langchain/test/unit-testing::002",
+     "langgraph/add-memory::030",
+     "langgraph/add-memory::025"
+    ]
+   },
+   {
+    "id": "q030",
+    "queries": [
+     "My node calls an external API to create a record and then calls interrupt(). After resuming I end up with duplicate records. Why, and how should I restructure the node?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::001",
+     "langgraph/interrupts::009",
+     "langgraph/thinking-in-graph-api::003",
+     "langgraph/interrupts::000",
+     "langgraph/interrupts::008"
+    ]
+   },
+   {
+    "id": "q031",
+    "queries": [
+     "I want my agent to remember facts about each user and later look them up by meaning rather than exact match. What type of memory is that, and how do I configure a LangGraph store to support it?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::000",
+     "langgraph/add-memory::000",
+     "concepts/memory::001",
+     "langgraph/stores::003",
+     "langchain/short-term-memory::000"
+    ]
+   },
+   {
+    "id": "q032",
+    "queries": [
+     "If I fork a thread by calling update_state on an old checkpoint, does that wipe the later history, and are the values I pass merged through reducers or written as-is?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::001",
+     "langgraph/checkpointers::001",
+     "langgraph/checkpointers::007",
+     "langgraph/checkpointers::006",
+     "langgraph/checkpointers::004"
+    ]
+   },
+   {
+    "id": "q033",
+    "queries": [
+     "I want to use Postgres both for my PGVector vector store and for my agent's conversation checkpoints. What packages do I install, and what driver do they rely on?"
+    ],
+    "rank": 2,
+    "top5": [
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/index::005",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvector::001"
+    ]
+   },
+   {
+    "id": "q034",
+    "queries": [
+     "Do custom subagents in a deep agent automatically get the main agent's skills and its filesystem permission rules?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/skills::011",
+     "deepagents/subagents::003",
+     "deepagents/subagents::000",
+     "deepagents/overview::003",
+     "deepagents/code/subagents::000"
+    ]
+   },
+   {
+    "id": "q045",
+    "queries": [
+     "How do I add memory to my agent?"
+    ],
+    "rank": 4,
+    "top5": [
+     "deepagents/code/memory-and-skills::000",
+     "deepagents/memory::001",
+     "deepagents/memory::000",
+     "langchain/short-term-memory::001",
+     "deepagents/going-to-production::005"
+    ]
+   },
+   {
+    "id": "q046",
+    "queries": [
+     "How do I make things retry automatically when they fail?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/fault-tolerance::001",
+     "langgraph/fault-tolerance::000",
+     "langgraph/fault-tolerance::007",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::003"
+    ]
+   },
+   {
+    "id": "q047",
+    "queries": [
+     "How do I cap how many steps my agent can take?"
+    ],
+    "rank": null,
+    "top5": [
+     "deepagents/deep-research::002",
+     "deepagents/customization::009",
+     "langgraph/thinking-in-graph-api::001",
+     "langchain/multi-agent/skills-sql-assistant::009",
+     "langchain/agents::002"
+    ]
+   },
+   {
+    "id": "q048",
+    "queries": [
+     "How do I make the agent wait for my approval before it runs a tool?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langchain/middleware/built-in::020",
+     "deepagents/human-in-the-loop::007",
+     "deepagents/human-in-the-loop::004",
+     "deepagents/human-in-the-loop::006",
+     "deepagents/code/approval-modes::000"
+    ]
+   },
+   {
+    "id": "q049",
+    "queries": [
+     "How do skills work?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/skills::003",
+     "deepagents/skills::013",
+     "deepagents/skills::000",
+     "deepagents/code/memory-and-skills::001",
+     "deepagents/skills::010"
+    ]
+   },
+   {
+    "id": "q050",
+    "queries": [
+     "How do I connect an MCP server?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/mcp-tools::000",
+     "langchain/mcp/connections::000",
+     "deepagents/code/mcp-tools::008",
+     "python/migrate/langchain-mcp-adapters::002",
+     "langchain/mcp/index::000"
+    ]
+   }
+  ],
+  "BM25 only": [
+   {
+    "id": "q001",
+    "queries": [
+     "What version of langgraph do I need to attach a typed schema to interrupt() for resume values, and if I pass a plain JSON Schema dict instead, are resume values validated?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::002",
+     "langgraph/interrupts::001",
+     "langchain/frontend/overview::002",
+     "langgraph/functional-api::004",
+     "langgraph/interrupts::000"
+    ]
+   },
+   {
+    "id": "q002",
+    "queries": [
+     "I want the fastest checkpointing for a long-running graph and can live with losing intermediate progress if the process crashes. Which durability setting should I pass?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/checkpointers::008",
+     "deepagents/going-to-production::003",
+     "langgraph/functional-api::002",
+     "langgraph/fault-tolerance::004",
+     "deepagents/frontend/overview::001"
+    ]
+   },
+   {
+    "id": "q003",
+    "queries": [
+     "My Postgres checkpointer throws a database error because the thread IDs I generate are very long. What's the limit?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langchain/short-term-memory::000",
+     "langgraph/persistence::001",
+     "langgraph/add-memory::001",
+     "langgraph/add-memory::032",
+     "langchain/middleware/built-in::011"
+    ]
+   },
+   {
+    "id": "q004",
+    "queries": [
+     "I'm on Python 3.10 and get_stream_writer() doesn't work inside my async node. Why, and what should I do instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/streaming::006",
+     "langchain/streaming::003",
+     "langgraph/frontend/custom-stream-channels::001",
+     "langgraph/streaming::015",
+     "langgraph/event-streaming::010"
+    ]
+   },
+   {
+    "id": "q005",
+    "queries": [
+     "Can I put a per-node timeout on a regular synchronous node function in LangGraph?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langgraph/graph-api-nodes::001",
+     "langgraph/fault-tolerance::008",
+     "python/releases/changelog::006",
+     "langgraph/fault-tolerance::004",
+     "langgraph/fault-tolerance::005"
+    ]
+   },
+   {
+    "id": "q006",
+    "queries": [
+     "Can my @tool function take a parameter called `config` or `runtime`?"
+    ],
+    "rank": 5,
+    "top5": [
+     "langchain/short-term-memory::005",
+     "langchain/mcp/connections::001",
+     "deepagents/profiles::003",
+     "langgraph/fault-tolerance::002",
+     "langchain/tools::001"
+    ]
+   },
+   {
+    "id": "q007",
+    "queries": [
+     "Out of the box, how many times do ChatOpenAI and ChatOllama retry a failed API request?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/models::001",
+     "python/integrations/retrievers/box::003",
+     "deepagents/code/providers::007",
+     "concepts/providers-and-models::002",
+     "langchain/middleware/built-in::001"
+    ]
+   },
+   {
+    "id": "q008",
+    "queries": [
+     "How do I build a deep agent that has no `task` delegation tool at all?"
+    ],
+    "rank": 6,
+    "top5": [
+     "deepagents/deep-research::002",
+     "deepagents/overview::006",
+     "deepagents/quickstart::002",
+     "deepagents/rag::004",
+     "deepagents/code/subagents::001"
+    ]
+   },
+   {
+    "id": "q009",
+    "queries": [
+     "If I leave the url field out of an async subagent spec, how does the supervisor communicate with that subagent?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/async-subagents::006",
+     "deepagents/async-subagents::001",
+     "deepagents/async-subagents::007",
+     "deepagents/async-subagents::005",
+     "deepagents/async-subagents::003"
+    ]
+   },
+   {
+    "id": "q010",
+    "queries": [
+     "Did the default output-token cap of the Anthropic chat integration change with LangChain v1, and how do I get the old behavior back?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::010",
+     "python/migrate/langchain-v1::009",
+     "python/migrate/langchain-v1::008",
+     "langchain/messages::002",
+     "python/releases/changelog::008"
+    ]
+   },
+   {
+    "id": "q011",
+    "queries": [
+     "When a new major version of LangChain/LangGraph is released, what support does the previous major version still get, and for how long?"
+    ],
+    "rank": 1,
+    "top5": [
+     "versioning::001",
+     "release-policy::003",
+     "release-policy::002",
+     "release-policy::001",
+     "versioning::000"
+    ]
+   },
+   {
+    "id": "q012",
+    "queries": [
+     "My node invokes the same subgraph twice and fails because that subgraph was compiled with checkpointer=True. I need interrupts inside it but not persistence across calls. What should I do?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/use-subgraphs::006",
+     "langgraph/use-subgraphs::011",
+     "langchain/multi-agent/subagents::009",
+     "langgraph/use-subgraphs::012"
+    ]
+   },
+   {
+    "id": "q013",
+    "queries": [
+     "Is there a property on LangChain/LangGraph exceptions that tells me which documented error code they correspond to?"
+    ],
+    "rank": 1,
+    "top5": [
+     "common-errors::000",
+     "langchain/middleware/built-in::001",
+     "langchain/structured-output::009",
+     "python/integrations/retrievers/cohere::004",
+     "langchain/models::010"
+    ]
+   },
+   {
+    "id": "q014",
+    "queries": [
+     "How is episodic memory usually implemented for agents in practice?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::002",
+     "concepts/memory::001",
+     "deepagents/memory::004",
+     "deepagents/memory::007",
+     "concepts/memory::003"
+    ]
+   },
+   {
+    "id": "q015",
+    "queries": [
+     "I split markdown by headers and then ran RecursiveCharacterTextSplitter on the result, but chunk_overlap seems to have no effect. What am I doing wrong?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langchain/chunking::001",
+     "python/integrations/splitters/markdown_header_metadata_splitter::003",
+     "python/integrations/splitters/split_html::004",
+     "python/integrations/splitters/split_html::008",
+     "python/integrations/splitters/markdown_header_metadata_splitter::004"
+    ]
+   },
+   {
+    "id": "q016",
+    "queries": [
+     "If the schema of my langchain-postgres PGVector store changes, is there a way to migrate the existing data?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvector::001",
+     "python/integrations/vectorstores/index::004",
+     "python/integrations/vectorstores/pgvectorstore::000"
+    ]
+   },
+   {
+    "id": "q017",
+    "queries": [
+     "Which cross-encoder model do the docs suggest as a good multilingual default for reranking with CrossEncoderReranker?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/document_transformers/cross_encoder_reranker::001",
+     "python/integrations/document_transformers/cross_encoder_reranker::000",
+     "python/integrations/embeddings/sentence_transformers::002",
+     "python/integrations/embeddings/bge_huggingface::000",
+     "python/integrations/vectorstores/sap_hanavector::007"
+    ]
+   },
+   {
+    "id": "q018",
+    "queries": [
+     "Can I time travel back to a point between two nodes inside a subgraph?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::003",
+     "langchain/frontend/time-travel::004",
+     "langgraph/graph-api::003",
+     "langgraph/checkpointers::000",
+     "langgraph/use-subgraphs::000"
+    ]
+   },
+   {
+    "id": "q019",
+    "queries": [
+     "Can I pass a raw JSON Schema dict directly as response_format to create_agent and let it pick the structured-output strategy?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/structured-output::001",
+     "langchain/structured-output::000",
+     "langchain/structured-output::003",
+     "langchain/structured-output::002",
+     "langchain/structured-output::009"
+    ]
+   },
+   {
+    "id": "q020",
+    "queries": [
+     "How do I get the Deep Agents Code CLI to auto-approve routine actions instead of prompting every time, and make that my default?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/approval-modes::000",
+     "deepagents/code/config-file::010",
+     "deepagents/code/cli-reference::009",
+     "deepagents/human-in-the-loop::001",
+     "deepagents/code/approval-modes::003"
+    ]
+   },
+   {
+    "id": "q021",
+    "queries": [
+     "A reviewer wants to deny a side-effecting tool call paused by the HITL middleware. Should I send a 'respond' decision or a 'reject' decision?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/human-in-the-loop::000",
+     "langchain/frontend/human-in-the-loop::001",
+     "langchain/human-in-the-loop::008",
+     "deepagents/human-in-the-loop::001",
+     "langchain/frontend/human-in-the-loop::000"
+    ]
+   },
+   {
+    "id": "q022",
+    "queries": [
+     "My deep agent runs code in a sandbox and needs to call an authenticated API. Is it fine to inject the API key into the sandbox as an environment variable?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/going-to-production::010",
+     "deepagents/sandboxes::012",
+     "langchain/deep-agent-from-scratch::000",
+     "deepagents/going-to-production::008",
+     "deepagents/sandboxes::002"
+    ]
+   },
+   {
+    "id": "q023",
+    "queries": [
+     "I keep hitting MODEL_RATE_LIMIT. What does the error guide recommend, and how do I actually throttle requests from a Python chat model?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/errors/MODEL_RATE_LIMIT::000",
+     "langchain/models::015",
+     "common-errors::000",
+     "deepagents/fault-tolerance::003",
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000"
+    ]
+   },
+   {
+    "id": "q024",
+    "queries": [
+     "With default settings, will ModelRetryMiddleware retry a call that failed because my API key is invalid, and what does the agent do when the model call ultimately fails?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::005",
+     "langchain/middleware/built-in::004",
+     "deepagents/fault-tolerance::004",
+     "deepagents/code/configuration::010",
+     "langgraph/fault-tolerance::001"
+    ]
+   },
+   {
+    "id": "q025",
+    "queries": [
+     "If I create a deep agent without specifying a backend, will a file it writes in one conversation thread be visible in a different thread?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/skills::008",
+     "deepagents/backends::003",
+     "deepagents/code/config-file::001",
+     "deepagents/backends::001",
+     "deepagents/customization::008"
+    ]
+   },
+   {
+    "id": "q026",
+    "queries": [
+     "I'm moving off create_react_agent. My code passed `prompt=` and used `HumanInterruptConfig`. What are the replacements?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langgraph-v1::001",
+     "python/migrate/langgraph-v1::000",
+     "python/migrate/langchain-v1::002",
+     "python/migrate/langchain-v1::006",
+     "python/migrate/langchain-v1::008"
+    ]
+   },
+   {
+    "id": "q027",
+    "queries": [
+     "Two nodes run in parallel and both write the same state key, and LangGraph raises an error. How do I fix it, and could I instead have both nodes return Overwrite for that key?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/graph-api-state::001",
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/graph-api-control-flow::001",
+     "langgraph/graph-api::001",
+     "langgraph/graph-api::004"
+    ]
+   },
+   {
+    "id": "q028",
+    "queries": [
+     "What's the default recursion limit for a plain LangGraph StateGraph compared with an agent built with create_agent?"
+    ],
+    "rank": 6,
+    "top5": [
+     "deepagents/code/config-file::016",
+     "deepagents/frontend/subagent-streaming::001",
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "deepagents/frontend/subagent-streaming::004",
+     "langchain/event-streaming::002"
+    ]
+   },
+   {
+    "id": "q029",
+    "queries": [
+     "I got MISSING_CHECKPOINTER, so I passed InMemorySaver to compile(). Now conversations vanish whenever my server restarts. What should I use instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MISSING_CHECKPOINTER::000",
+     "langgraph/add-memory::000",
+     "langgraph/persistence::001",
+     "langgraph/interrupts::001",
+     "langgraph/persistence::000"
+    ]
+   },
+   {
+    "id": "q030",
+    "queries": [
+     "My node calls an external API to create a record and then calls interrupt(). After resuming I end up with duplicate records. Why, and how should I restructure the node?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::011",
+     "langgraph/test::002",
+     "langgraph/interrupts::001",
+     "python/migrate/langgraph-supervisor::002",
+     "langgraph/interrupts::003"
+    ]
+   },
+   {
+    "id": "q031",
+    "queries": [
+     "I want my agent to remember facts about each user and later look them up by meaning rather than exact match. What type of memory is that, and how do I configure a LangGraph store to support it?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::001",
+     "langgraph/persistence::000",
+     "deepagents/permissions::001",
+     "deepagents/memory::004",
+     "langchain/short-term-memory::000"
+    ]
+   },
+   {
+    "id": "q032",
+    "queries": [
+     "If I fork a thread by calling update_state on an old checkpoint, does that wipe the later history, and are the values I pass merged through reducers or written as-is?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::001",
+     "langgraph/checkpointers::007",
+     "langgraph/use-time-travel::002",
+     "langgraph/use-time-travel::003",
+     "langgraph/graph-api::001"
+    ]
+   },
+   {
+    "id": "q033",
+    "queries": [
+     "I want to use Postgres both for my PGVector vector store and for my agent's conversation checkpoints. What packages do I install, and what driver do they rely on?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/index::004",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvector::001"
+    ]
+   },
+   {
+    "id": "q034",
+    "queries": [
+     "Do custom subagents in a deep agent automatically get the main agent's skills and its filesystem permission rules?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/skills::011",
+     "deepagents/subagents::003",
+     "deepagents/overview::004",
+     "deepagents/subagents::010",
+     "deepagents/customization::005"
+    ]
+   },
+   {
+    "id": "q045",
+    "queries": [
+     "How do I add memory to my agent?"
+    ],
+    "rank": 9,
+    "top5": [
+     "langgraph/test::002",
+     "deepagents/memory::002",
+     "python/integrations/middleware/anthropic::007",
+     "python/integrations/middleware/anthropic::006",
+     "langgraph/test::000"
+    ]
+   },
+   {
+    "id": "q046",
+    "queries": [
+     "How do I make things retry automatically when they fail?"
+    ],
+    "rank": 5,
+    "top5": [
+     "python/integrations/middleware/bedrock_agentcore_payments::003",
+     "langchain/models::001",
+     "langgraph/graph-api-nodes::000",
+     "langgraph/event-streaming::008",
+     "langchain/middleware/built-in::000"
+    ]
+   },
+   {
+    "id": "q047",
+    "queries": [
+     "How do I cap how many steps my agent can take?"
+    ],
+    "rank": null,
+    "top5": [
+     "deepagents/rubric::000",
+     "python/integrations/vectorstores/google_vertex_ai_vector_search::005",
+     "langgraph/thinking-in-graph-api::000",
+     "deepagents/rag::002",
+     "langchain/test/integration-testing::001"
+    ]
+   },
+   {
+    "id": "q048",
+    "queries": [
+     "How do I make the agent wait for my approval before it runs a tool?"
+    ],
+    "rank": null,
+    "top5": [
+     "concepts/human-in-the-loop::003",
+     "langchain/guardrails::002",
+     "deepagents/interpreters::001",
+     "langchain/mcp/connections::001",
+     "langchain/multi-agent/subagents::002"
+    ]
+   },
+   {
+    "id": "q049",
+    "queries": [
+     "How do skills work?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/skills::003",
+     "deepagents/code/memory-and-skills::001",
+     "deepagents/code/configuration::018",
+     "deepagents/code/memory-and-skills::000",
+     "deepagents/skills::012"
+    ]
+   },
+   {
+    "id": "q050",
+    "queries": [
+     "How do I connect an MCP server?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/mcp-tools::009",
+     "deepagents/tools::000",
+     "langchain/mcp/index::000",
+     "deepagents/code/mcp-tools::005",
+     "langchain/tools::012"
+    ]
+   }
+  ],
+  "hybrid (RRF)": [
+   {
+    "id": "q001",
+    "queries": [
+     "What version of langgraph do I need to attach a typed schema to interrupt() for resume values, and if I pass a plain JSON Schema dict instead, are resume values validated?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::002",
+     "langgraph/interrupts::001",
+     "langgraph/interrupts::000",
+     "langchain/human-in-the-loop::006",
+     "langgraph/backward-compatibility::003"
+    ]
+   },
+   {
+    "id": "q002",
+    "queries": [
+     "I want the fastest checkpointing for a long-running graph and can live with losing intermediate progress if the process crashes. Which durability setting should I pass?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/checkpointers::008",
+     "langgraph/use-subgraphs::011",
+     "langgraph/checkpointers::009",
+     "langgraph/persistence::000",
+     "langgraph/fault-tolerance::009"
+    ]
+   },
+   {
+    "id": "q003",
+    "queries": [
+     "My Postgres checkpointer throws a database error because the thread IDs I generate are very long. What's the limit?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/persistence::001",
+     "langgraph/add-memory::032",
+     "langgraph/add-memory::001",
+     "langgraph/checkpointers::009",
+     "langgraph/add-memory::002"
+    ]
+   },
+   {
+    "id": "q004",
+    "queries": [
+     "I'm on Python 3.10 and get_stream_writer() doesn't work inside my async node. Why, and what should I do instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/streaming::006",
+     "langgraph/streaming::015",
+     "langchain/streaming::003",
+     "python/migrate/event-streaming::007",
+     "langgraph/streaming::000"
+    ]
+   },
+   {
+    "id": "q005",
+    "queries": [
+     "Can I put a per-node timeout on a regular synchronous node function in LangGraph?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langgraph/graph-api-nodes::001",
+     "langgraph/fault-tolerance::005",
+     "python/releases/changelog::006",
+     "langgraph/fault-tolerance::004",
+     "langgraph/fault-tolerance::000"
+    ]
+   },
+   {
+    "id": "q006",
+    "queries": [
+     "Can my @tool function take a parameter called `config` or `runtime`?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/tools::003",
+     "langchain/runtime::001",
+     "langchain/models::018",
+     "langchain/short-term-memory::005",
+     "langchain/mcp/connections::001"
+    ]
+   },
+   {
+    "id": "q007",
+    "queries": [
+     "Out of the box, how many times do ChatOpenAI and ChatOllama retry a failed API request?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/models::001",
+     "langchain/models::015",
+     "deepagents/fault-tolerance::004",
+     "concepts/providers-and-models::002",
+     "langchain/middleware/built-in::004"
+    ]
+   },
+   {
+    "id": "q008",
+    "queries": [
+     "How do I build a deep agent that has no `task` delegation tool at all?"
+    ],
+    "rank": 5,
+    "top5": [
+     "deepagents/deep-research::002",
+     "deepagents/overview::006",
+     "langchain/deep-agent-from-scratch::000",
+     "concepts/products::002",
+     "deepagents/subagents::000"
+    ]
+   },
+   {
+    "id": "q009",
+    "queries": [
+     "If I leave the url field out of an async subagent spec, how does the supervisor communicate with that subagent?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/async-subagents::001",
+     "deepagents/async-subagents::000",
+     "deepagents/async-subagents::003",
+     "deepagents/async-subagents::006",
+     "deepagents/async-subagents::005"
+    ]
+   },
+   {
+    "id": "q010",
+    "queries": [
+     "Did the default output-token cap of the Anthropic chat integration change with LangChain v1, and how do I get the old behavior back?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::010",
+     "python/migrate/langchain-v1::009",
+     "python/releases/changelog::008",
+     "python/migrate/langchain-v1::008",
+     "python/migrate/langchain-v1::001"
+    ]
+   },
+   {
+    "id": "q011",
+    "queries": [
+     "When a new major version of LangChain/LangGraph is released, what support does the previous major version still get, and for how long?"
+    ],
+    "rank": 1,
+    "top5": [
+     "versioning::001",
+     "release-policy::003",
+     "release-policy::001",
+     "release-policy::000",
+     "langchain/philosophy::002"
+    ]
+   },
+   {
+    "id": "q012",
+    "queries": [
+     "My node invokes the same subgraph twice and fails because that subgraph was compiled with checkpointer=True. I need interrupts inside it but not persistence across calls. What should I do?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/use-subgraphs::006",
+     "langgraph/use-subgraphs::011",
+     "langchain/multi-agent/subagents::009",
+     "langgraph/use-subgraphs::009"
+    ]
+   },
+   {
+    "id": "q013",
+    "queries": [
+     "Is there a property on LangChain/LangGraph exceptions that tells me which documented error code they correspond to?"
+    ],
+    "rank": 1,
+    "top5": [
+     "common-errors::000",
+     "langchain/models::015",
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langchain/middleware/built-in::001",
+     "langgraph/overview::000"
+    ]
+   },
+   {
+    "id": "q014",
+    "queries": [
+     "How is episodic memory usually implemented for agents in practice?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::001",
+     "concepts/memory::003",
+     "concepts/memory::002",
+     "deepagents/code/memory-and-skills::000",
+     "deepagents/memory::004"
+    ]
+   },
+   {
+    "id": "q015",
+    "queries": [
+     "I split markdown by headers and then ran RecursiveCharacterTextSplitter on the result, but chunk_overlap seems to have no effect. What am I doing wrong?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/splitters/markdown_header_metadata_splitter::004",
+     "python/integrations/splitters/markdown_header_metadata_splitter::003",
+     "python/integrations/splitters/split_html::004",
+     "python/integrations/splitters/split_html::008",
+     "langchain/chunking::001"
+    ]
+   },
+   {
+    "id": "q016",
+    "queries": [
+     "If the schema of my langchain-postgres PGVector store changes, is there a way to migrate the existing data?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvector::001",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvectorstore::004"
+    ]
+   },
+   {
+    "id": "q017",
+    "queries": [
+     "Which cross-encoder model do the docs suggest as a good multilingual default for reranking with CrossEncoderReranker?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/document_transformers/cross_encoder_reranker::001",
+     "python/integrations/document_transformers/cross_encoder_reranker::000",
+     "python/integrations/embeddings/sentence_transformers::002",
+     "python/integrations/vectorstores/sap_hanavector::007",
+     "python/integrations/document_transformers/cross_encoder_reranker::002"
+    ]
+   },
+   {
+    "id": "q018",
+    "queries": [
+     "Can I time travel back to a point between two nodes inside a subgraph?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::003",
+     "langgraph/graph-api::003",
+     "langchain/frontend/time-travel::000",
+     "langgraph/use-time-travel::000",
+     "langgraph/use-subgraphs::000"
+    ]
+   },
+   {
+    "id": "q019",
+    "queries": [
+     "Can I pass a raw JSON Schema dict directly as response_format to create_agent and let it pick the structured-output strategy?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/structured-output::000",
+     "deepagents/customization::010",
+     "langchain/structured-output::004",
+     "langchain/structured-output::003",
+     "python/migrate/langchain-v1::008"
+    ]
+   },
+   {
+    "id": "q020",
+    "queries": [
+     "How do I get the Deep Agents Code CLI to auto-approve routine actions instead of prompting every time, and make that my default?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/approval-modes::000",
+     "deepagents/code/approval-modes::002",
+     "deepagents/code/config-file::010",
+     "deepagents/code/configuration::006",
+     "deepagents/code/cli-reference::000"
+    ]
+   },
+   {
+    "id": "q021",
+    "queries": [
+     "A reviewer wants to deny a side-effecting tool call paused by the HITL middleware. Should I send a 'respond' decision or a 'reject' decision?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/human-in-the-loop::000",
+     "langchain/frontend/human-in-the-loop::001",
+     "deepagents/human-in-the-loop::001",
+     "langchain/human-in-the-loop::008",
+     "deepagents/human-in-the-loop::004"
+    ]
+   },
+   {
+    "id": "q022",
+    "queries": [
+     "My deep agent runs code in a sandbox and needs to call an authenticated API. Is it fine to inject the API key into the sandbox as an environment variable?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/sandboxes::012",
+     "deepagents/going-to-production::010",
+     "deepagents/sandboxes::002",
+     "deepagents/frontend/sandbox::000",
+     "deepagents/code/remote-sandboxes::000"
+    ]
+   },
+   {
+    "id": "q023",
+    "queries": [
+     "I keep hitting MODEL_RATE_LIMIT. What does the error guide recommend, and how do I actually throttle requests from a Python chat model?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/errors/MODEL_RATE_LIMIT::000",
+     "deepagents/fault-tolerance::003",
+     "langchain/models::015",
+     "langchain/models::001",
+     "langchain/middleware/built-in::005"
+    ]
+   },
+   {
+    "id": "q024",
+    "queries": [
+     "With default settings, will ModelRetryMiddleware retry a call that failed because my API key is invalid, and what does the agent do when the model call ultimately fails?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::004",
+     "langchain/middleware/built-in::005",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::003",
+     "langchain/middleware/built-in::001"
+    ]
+   },
+   {
+    "id": "q025",
+    "queries": [
+     "If I create a deep agent without specifying a backend, will a file it writes in one conversation thread be visible in a different thread?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/backends::001",
+     "deepagents/backends::003",
+     "deepagents/backends::007",
+     "deepagents/customization::008",
+     "deepagents/going-to-production::005"
+    ]
+   },
+   {
+    "id": "q026",
+    "queries": [
+     "I'm moving off create_react_agent. My code passed `prompt=` and used `HumanInterruptConfig`. What are the replacements?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::002",
+     "python/migrate/langchain-v1::003",
+     "python/migrate/langgraph-v1::000",
+     "langchain/frontend/integrations/assistant-ui::000",
+     "python/migrate/langgraph-v1::001"
+    ]
+   },
+   {
+    "id": "q027",
+    "queries": [
+     "Two nodes run in parallel and both write the same state key, and LangGraph raises an error. How do I fix it, and could I instead have both nodes return Overwrite for that key?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/graph-api::006",
+     "python/releases/changelog::006",
+     "langgraph/graph-api-control-flow::001",
+     "langgraph/graph-api::001"
+    ]
+   },
+   {
+    "id": "q028",
+    "queries": [
+     "What's the default recursion limit for a plain LangGraph StateGraph compared with an agent built with create_agent?"
+    ],
+    "rank": 5,
+    "top5": [
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "python/releases/langgraph-v1::000",
+     "langgraph/use-subgraphs::006",
+     "langgraph/graph-api-control-flow::005",
+     "langgraph/graph-api::006"
+    ]
+   },
+   {
+    "id": "q029",
+    "queries": [
+     "I got MISSING_CHECKPOINTER, so I passed InMemorySaver to compile(). Now conversations vanish whenever my server restarts. What should I use instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MISSING_CHECKPOINTER::000",
+     "langgraph/persistence::001",
+     "langchain/test/unit-testing::002",
+     "langgraph/persistence::000",
+     "langgraph/checkpointers::007"
+    ]
+   },
+   {
+    "id": "q030",
+    "queries": [
+     "My node calls an external API to create a record and then calls interrupt(). After resuming I end up with duplicate records. Why, and how should I restructure the node?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::001",
+     "langgraph/interrupts::008",
+     "langgraph/thinking-in-graph-api::003",
+     "langgraph/interrupts::011",
+     "langgraph/interrupts::000"
+    ]
+   },
+   {
+    "id": "q031",
+    "queries": [
+     "I want my agent to remember facts about each user and later look them up by meaning rather than exact match. What type of memory is that, and how do I configure a LangGraph store to support it?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::001",
+     "langchain/short-term-memory::000",
+     "langgraph/persistence::000",
+     "deepagents/memory::004",
+     "langgraph/stores::000"
+    ]
+   },
+   {
+    "id": "q032",
+    "queries": [
+     "If I fork a thread by calling update_state on an old checkpoint, does that wipe the later history, and are the values I pass merged through reducers or written as-is?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::001",
+     "langgraph/checkpointers::007",
+     "langgraph/checkpointers::001",
+     "langgraph/checkpointers::005",
+     "langgraph/checkpointers::006"
+    ]
+   },
+   {
+    "id": "q033",
+    "queries": [
+     "I want to use Postgres both for my PGVector vector store and for my agent's conversation checkpoints. What packages do I install, and what driver do they rely on?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvector::001",
+     "python/integrations/vectorstores/index::005"
+    ]
+   },
+   {
+    "id": "q034",
+    "queries": [
+     "Do custom subagents in a deep agent automatically get the main agent's skills and its filesystem permission rules?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/skills::011",
+     "deepagents/subagents::003",
+     "deepagents/overview::004",
+     "deepagents/code/subagents::000",
+     "deepagents/overview::003"
+    ]
+   },
+   {
+    "id": "q045",
+    "queries": [
+     "How do I add memory to my agent?"
+    ],
+    "rank": 5,
+    "top5": [
+     "deepagents/memory::002",
+     "python/integrations/middleware/anthropic::006",
+     "python/integrations/middleware/anthropic::007",
+     "deepagents/code/memory-and-skills::000",
+     "langchain/short-term-memory::001"
+    ]
+   },
+   {
+    "id": "q046",
+    "queries": [
+     "How do I make things retry automatically when they fail?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/fault-tolerance::001",
+     "langchain/middleware/built-in::004",
+     "langchain/middleware/built-in::003",
+     "deepagents/fault-tolerance::000",
+     "langgraph/fault-tolerance::000"
+    ]
+   },
+   {
+    "id": "q047",
+    "queries": [
+     "How do I cap how many steps my agent can take?"
+    ],
+    "rank": null,
+    "top5": [
+     "langchain/agents::002",
+     "langgraph/thinking-in-graph-api::000",
+     "langchain/multi-agent/handoffs::005",
+     "deepagents/deep-research::002",
+     "deepagents/rubric::000"
+    ]
+   },
+   {
+    "id": "q048",
+    "queries": [
+     "How do I make the agent wait for my approval before it runs a tool?"
+    ],
+    "rank": 3,
+    "top5": [
+     "concepts/human-in-the-loop::000",
+     "deepagents/code/approval-modes::000",
+     "deepagents/human-in-the-loop::006",
+     "concepts/human-in-the-loop::001",
+     "python/integrations/middleware/bedrock_agentcore_payments_checkout::007"
+    ]
+   },
+   {
+    "id": "q049",
+    "queries": [
+     "How do skills work?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/skills::003",
+     "deepagents/code/memory-and-skills::001",
+     "deepagents/skills::012",
+     "deepagents/context-engineering::001",
+     "deepagents/skills::000"
+    ]
+   },
+   {
+    "id": "q050",
+    "queries": [
+     "How do I connect an MCP server?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/mcp-tools::000",
+     "langchain/mcp/index::000",
+     "deepagents/code/mcp-tools::009",
+     "deepagents/code/mcp-tools::008",
+     "deepagents/tools::000"
+    ]
+   }
+  ],
+  "hybrid + rerank (bge-reranker-base, top 30, replaces order)": [
+   {
+    "id": "q001",
+    "queries": [
+     "What version of langgraph do I need to attach a typed schema to interrupt() for resume values, and if I pass a plain JSON Schema dict instead, are resume values validated?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::002",
+     "langgraph/interrupts::001",
+     "langgraph/streaming::014",
+     "langgraph/functional-api::004",
+     "langgraph/interrupts::009"
+    ]
+   },
+   {
+    "id": "q002",
+    "queries": [
+     "I want the fastest checkpointing for a long-running graph and can live with losing intermediate progress if the process crashes. Which durability setting should I pass?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/checkpointers::008",
+     "langgraph/use-subgraphs::011",
+     "langgraph/functional-api::000",
+     "langgraph/persistence::000",
+     "langgraph/persistence::001"
+    ]
+   },
+   {
+    "id": "q003",
+    "queries": [
+     "My Postgres checkpointer throws a database error because the thread IDs I generate are very long. What's the limit?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/persistence::001",
+     "langchain/middleware/built-in::011",
+     "langgraph/add-memory::032",
+     "langgraph/add-memory::001",
+     "langgraph/checkpointers::007"
+    ]
+   },
+   {
+    "id": "q004",
+    "queries": [
+     "I'm on Python 3.10 and get_stream_writer() doesn't work inside my async node. Why, and what should I do instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/streaming::006",
+     "langgraph/streaming::015",
+     "langgraph/streaming::000",
+     "langgraph/streaming::012",
+     "langchain/streaming::003"
+    ]
+   },
+   {
+    "id": "q005",
+    "queries": [
+     "Can I put a per-node timeout on a regular synchronous node function in LangGraph?"
+    ],
+    "rank": 3,
+    "top5": [
+     "langgraph/graph-api-nodes::001",
+     "python/releases/changelog::006",
+     "langgraph/fault-tolerance::004",
+     "langgraph/fault-tolerance::000",
+     "langgraph/fault-tolerance::005"
+    ]
+   },
+   {
+    "id": "q006",
+    "queries": [
+     "Can my @tool function take a parameter called `config` or `runtime`?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/tools::003",
+     "langchain/tools::002",
+     "langgraph/stores::002",
+     "langgraph/graph-api::002",
+     "langchain/runtime::001"
+    ]
+   },
+   {
+    "id": "q007",
+    "queries": [
+     "Out of the box, how many times do ChatOpenAI and ChatOllama retry a failed API request?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/models::001",
+     "concepts/providers-and-models::002",
+     "langchain/models::015",
+     "langchain/errors/MODEL_AUTHENTICATION::000",
+     "python/integrations/retrievers/box::003"
+    ]
+   },
+   {
+    "id": "q008",
+    "queries": [
+     "How do I build a deep agent that has no `task` delegation tool at all?"
+    ],
+    "rank": null,
+    "top5": [
+     "langchain/quickstart::010",
+     "deepagents/quickstart::002",
+     "deepagents/customization::000",
+     "deepagents/deep-research::002",
+     "langchain/deep-agent-from-scratch::000"
+    ]
+   },
+   {
+    "id": "q009",
+    "queries": [
+     "If I leave the url field out of an async subagent spec, how does the supervisor communicate with that subagent?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/async-subagents::000",
+     "deepagents/async-subagents::003",
+     "deepagents/async-subagents::006",
+     "deepagents/async-subagents::001",
+     "deepagents/async-subagents::005"
+    ]
+   },
+   {
+    "id": "q010",
+    "queries": [
+     "Did the default output-token cap of the Anthropic chat integration change with LangChain v1, and how do I get the old behavior back?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::000",
+     "python/migrate/langchain-v1::010",
+     "python/migrate/langchain-v1::009",
+     "python/releases/langchain-v1::002",
+     "python/releases/langchain-v1::003"
+    ]
+   },
+   {
+    "id": "q011",
+    "queries": [
+     "When a new major version of LangChain/LangGraph is released, what support does the previous major version still get, and for how long?"
+    ],
+    "rank": 1,
+    "top5": [
+     "versioning::001",
+     "release-policy::003",
+     "release-policy::001",
+     "release-policy::000",
+     "langchain/philosophy::002"
+    ]
+   },
+   {
+    "id": "q012",
+    "queries": [
+     "My node invokes the same subgraph twice and fails because that subgraph was compiled with checkpointer=True. I need interrupts inside it but not persistence across calls. What should I do?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/use-subgraphs::009",
+     "langgraph/use-subgraphs::011",
+     "langgraph/use-time-travel::003",
+     "langgraph/add-memory::006"
+    ]
+   },
+   {
+    "id": "q013",
+    "queries": [
+     "Is there a property on LangChain/LangGraph exceptions that tells me which documented error code they correspond to?"
+    ],
+    "rank": 1,
+    "top5": [
+     "common-errors::000",
+     "langchain/models::015",
+     "langchain/middleware/built-in::005",
+     "langchain/structured-output::009",
+     "deepagents/fault-tolerance::005"
+    ]
+   },
+   {
+    "id": "q014",
+    "queries": [
+     "How is episodic memory usually implemented for agents in practice?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::002",
+     "concepts/memory::003",
+     "deepagents/memory::004",
+     "concepts/memory::001",
+     "deepagents/memory::007"
+    ]
+   },
+   {
+    "id": "q015",
+    "queries": [
+     "I split markdown by headers and then ran RecursiveCharacterTextSplitter on the result, but chunk_overlap seems to have no effect. What am I doing wrong?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/splitters/markdown_header_metadata_splitter::003",
+     "python/integrations/splitters/markdown_header_metadata_splitter::001",
+     "python/integrations/splitters/markdown_header_metadata_splitter::004",
+     "langchain/chunking::001",
+     "langchain/chunking::002"
+    ]
+   },
+   {
+    "id": "q016",
+    "queries": [
+     "If the schema of my langchain-postgres PGVector store changes, is there a way to migrate the existing data?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::004",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvectorstore::010",
+     "python/integrations/vectorstores/pgvector::001"
+    ]
+   },
+   {
+    "id": "q017",
+    "queries": [
+     "Which cross-encoder model do the docs suggest as a good multilingual default for reranking with CrossEncoderReranker?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/document_transformers/cross_encoder_reranker::001",
+     "python/integrations/document_transformers/cross_encoder_reranker::000",
+     "python/integrations/document_transformers/cross_encoder_reranker::002",
+     "python/integrations/retrievers/ibm_watsonx_ranker::004",
+     "python/integrations/embeddings/sentence_transformers::002"
+    ]
+   },
+   {
+    "id": "q018",
+    "queries": [
+     "Can I time travel back to a point between two nodes inside a subgraph?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::003",
+     "langgraph/graph-api::003",
+     "langgraph/graph-api-control-flow::000",
+     "langgraph/checkpointers::000",
+     "langgraph/use-time-travel::001"
+    ]
+   },
+   {
+    "id": "q019",
+    "queries": [
+     "Can I pass a raw JSON Schema dict directly as response_format to create_agent and let it pick the structured-output strategy?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/structured-output::001",
+     "langchain/structured-output::000",
+     "langchain/structured-output::002",
+     "langchain/frontend/integrations/copilotkit::004",
+     "deepagents/subagents::003"
+    ]
+   },
+   {
+    "id": "q020",
+    "queries": [
+     "How do I get the Deep Agents Code CLI to auto-approve routine actions instead of prompting every time, and make that my default?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/approval-modes::000",
+     "deepagents/code/providers::006",
+     "deepagents/code/mcp-tools::006",
+     "deepagents/code/quickstart::003",
+     "deepagents/code/cli-reference::000"
+    ]
+   },
+   {
+    "id": "q021",
+    "queries": [
+     "A reviewer wants to deny a side-effecting tool call paused by the HITL middleware. Should I send a 'respond' decision or a 'reject' decision?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/human-in-the-loop::000",
+     "concepts/human-in-the-loop::000",
+     "deepagents/human-in-the-loop::001",
+     "deepagents/human-in-the-loop::004",
+     "langchain/messages::010"
+    ]
+   },
+   {
+    "id": "q022",
+    "queries": [
+     "My deep agent runs code in a sandbox and needs to call an authenticated API. Is it fine to inject the API key into the sandbox as an environment variable?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/sandboxes::012",
+     "deepagents/going-to-production::010",
+     "deepagents/sandboxes::002",
+     "deepagents/code/remote-sandboxes::000",
+     "deepagents/frontend/sandbox::000"
+    ]
+   },
+   {
+    "id": "q023",
+    "queries": [
+     "I keep hitting MODEL_RATE_LIMIT. What does the error guide recommend, and how do I actually throttle requests from a Python chat model?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/errors/MODEL_RATE_LIMIT::000",
+     "langchain/models::015",
+     "deepagents/fault-tolerance::003",
+     "langgraph/thinking-in-graph-api::002",
+     "langchain/models::001"
+    ]
+   },
+   {
+    "id": "q024",
+    "queries": [
+     "With default settings, will ModelRetryMiddleware retry a call that failed because my API key is invalid, and what does the agent do when the model call ultimately fails?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::004",
+     "langchain/middleware/built-in::005",
+     "langchain/middleware/built-in::003",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::001"
+    ]
+   },
+   {
+    "id": "q025",
+    "queries": [
+     "If I create a deep agent without specifying a backend, will a file it writes in one conversation thread be visible in a different thread?"
+    ],
+    "rank": 3,
+    "top5": [
+     "deepagents/context-engineering::005",
+     "deepagents/going-to-production::005",
+     "deepagents/backends::007",
+     "deepagents/skills::008",
+     "deepagents/backends::001"
+    ]
+   },
+   {
+    "id": "q026",
+    "queries": [
+     "I'm moving off create_react_agent. My code passed `prompt=` and used `HumanInterruptConfig`. What are the replacements?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langgraph-v1::000",
+     "python/migrate/langgraph-v1::001",
+     "python/migrate/langchain-v1::000",
+     "deepagents/human-in-the-loop::009",
+     "langchain/human-in-the-loop::001"
+    ]
+   },
+   {
+    "id": "q027",
+    "queries": [
+     "Two nodes run in parallel and both write the same state key, and LangGraph raises an error. How do I fix it, and could I instead have both nodes return Overwrite for that key?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/graph-api-control-flow::005",
+     "python/releases/changelog::006",
+     "langgraph/graph-api::006",
+     "langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE::000"
+    ]
+   },
+   {
+    "id": "q028",
+    "queries": [
+     "What's the default recursion limit for a plain LangGraph StateGraph compared with an agent built with create_agent?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/graph-api::006",
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "langchain/agents::002",
+     "langchain/multi-agent/custom-workflow::001",
+     "langgraph/graph-api-control-flow::004"
+    ]
+   },
+   {
+    "id": "q029",
+    "queries": [
+     "I got MISSING_CHECKPOINTER, so I passed InMemorySaver to compile(). Now conversations vanish whenever my server restarts. What should I use instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MISSING_CHECKPOINTER::000",
+     "langgraph/persistence::000",
+     "langgraph/add-memory::006",
+     "langgraph/checkpointers::007",
+     "langgraph/persistence::001"
+    ]
+   },
+   {
+    "id": "q030",
+    "queries": [
+     "My node calls an external API to create a record and then calls interrupt(). After resuming I end up with duplicate records. Why, and how should I restructure the node?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::011",
+     "langgraph/thinking-in-graph-api::002",
+     "langgraph/interrupts::008",
+     "langgraph/interrupts::001",
+     "langgraph/backward-compatibility::003"
+    ]
+   },
+   {
+    "id": "q031",
+    "queries": [
+     "I want my agent to remember facts about each user and later look them up by meaning rather than exact match. What type of memory is that, and how do I configure a LangGraph store to support it?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langgraph/add-memory::000",
+     "concepts/memory::000",
+     "langchain/long-term-memory::000",
+     "concepts/memory::001",
+     "langgraph/persistence::000"
+    ]
+   },
+   {
+    "id": "q032",
+    "queries": [
+     "If I fork a thread by calling update_state on an old checkpoint, does that wipe the later history, and are the values I pass merged through reducers or written as-is?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::001",
+     "langgraph/use-time-travel::002",
+     "langgraph/graph-api-state::001",
+     "langgraph/graph-api-state::000",
+     "langgraph/checkpointers::007"
+    ]
+   },
+   {
+    "id": "q033",
+    "queries": [
+     "I want to use Postgres both for my PGVector vector store and for my agent's conversation checkpoints. What packages do I install, and what driver do they rely on?"
+    ],
+    "rank": 2,
+    "top5": [
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/index::005",
+     "python/integrations/vectorstores/pgvectorstore::003"
+    ]
+   },
+   {
+    "id": "q034",
+    "queries": [
+     "Do custom subagents in a deep agent automatically get the main agent's skills and its filesystem permission rules?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/skills::011",
+     "deepagents/subagents::000",
+     "deepagents/subagents::003",
+     "deepagents/skills::014",
+     "deepagents/customization::009"
+    ]
+   },
+   {
+    "id": "q045",
+    "queries": [
+     "How do I add memory to my agent?"
+    ],
+    "rank": 4,
+    "top5": [
+     "langgraph/add-memory::000",
+     "deepagents/quickstart::003",
+     "deepagents/memory::000",
+     "langchain/short-term-memory::001",
+     "langchain/short-term-memory::000"
+    ]
+   },
+   {
+    "id": "q046",
+    "queries": [
+     "How do I make things retry automatically when they fail?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/fault-tolerance::001",
+     "langgraph/fault-tolerance::000",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::003",
+     "langchain/middleware/built-in::004"
+    ]
+   },
+   {
+    "id": "q047",
+    "queries": [
+     "How do I cap how many steps my agent can take?"
+    ],
+    "rank": null,
+    "top5": [
+     "langchain/agents::002",
+     "deepagents/skills::004",
+     "langgraph/thinking-in-graph-api::000",
+     "deepagents/rag::002",
+     "deepagents/quickstart::003"
+    ]
+   },
+   {
+    "id": "q048",
+    "queries": [
+     "How do I make the agent wait for my approval before it runs a tool?"
+    ],
+    "rank": 6,
+    "top5": [
+     "concepts/human-in-the-loop::000",
+     "langchain/guardrails::002",
+     "langchain/middleware/built-in::020",
+     "concepts/human-in-the-loop::003",
+     "deepagents/code/approval-modes::000"
+    ]
+   },
+   {
+    "id": "q049",
+    "queries": [
+     "How do skills work?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/skills::003",
+     "deepagents/skills::000",
+     "deepagents/code/memory-and-skills::001",
+     "deepagents/skills::012",
+     "deepagents/skills::002"
+    ]
+   },
+   {
+    "id": "q050",
+    "queries": [
+     "How do I connect an MCP server?"
+    ],
+    "rank": 2,
+    "top5": [
+     "langchain/mcp/connections::000",
+     "deepagents/code/mcp-tools::000",
+     "deepagents/tools::000",
+     "deepagents/customization::001",
+     "langchain/tools::012"
+    ]
+   }
+  ],
+  "hybrid + rerank (default: MiniLM-L6, top 10, fused)": [
+   {
+    "id": "q001",
+    "queries": [
+     "What version of langgraph do I need to attach a typed schema to interrupt() for resume values, and if I pass a plain JSON Schema dict instead, are resume values validated?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::002",
+     "langgraph/interrupts::000",
+     "langgraph/interrupts::001",
+     "langchain/human-in-the-loop::006",
+     "langgraph/backward-compatibility::003"
+    ]
+   },
+   {
+    "id": "q002",
+    "queries": [
+     "I want the fastest checkpointing for a long-running graph and can live with losing intermediate progress if the process crashes. Which durability setting should I pass?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/checkpointers::008",
+     "langgraph/use-subgraphs::011",
+     "langgraph/fault-tolerance::009",
+     "langgraph/checkpointers::009",
+     "langgraph/persistence::000"
+    ]
+   },
+   {
+    "id": "q003",
+    "queries": [
+     "My Postgres checkpointer throws a database error because the thread IDs I generate are very long. What's the limit?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/persistence::001",
+     "langgraph/add-memory::032",
+     "langgraph/add-memory::001",
+     "langgraph/checkpointers::009",
+     "langgraph/graph-api::006"
+    ]
+   },
+   {
+    "id": "q004",
+    "queries": [
+     "I'm on Python 3.10 and get_stream_writer() doesn't work inside my async node. Why, and what should I do instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/streaming::006",
+     "langgraph/streaming::015",
+     "langchain/streaming::003",
+     "python/migrate/event-streaming::007",
+     "langgraph/streaming::000"
+    ]
+   },
+   {
+    "id": "q005",
+    "queries": [
+     "Can I put a per-node timeout on a regular synchronous node function in LangGraph?"
+    ],
+    "rank": 3,
+    "top5": [
+     "langgraph/graph-api-nodes::001",
+     "python/releases/changelog::006",
+     "langgraph/fault-tolerance::005",
+     "langgraph/fault-tolerance::004",
+     "langgraph/frontend/overview::000"
+    ]
+   },
+   {
+    "id": "q006",
+    "queries": [
+     "Can my @tool function take a parameter called `config` or `runtime`?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/tools::003",
+     "langchain/models::018",
+     "langchain/runtime::001",
+     "langchain/mcp/connections::001",
+     "langchain/tools::002"
+    ]
+   },
+   {
+    "id": "q007",
+    "queries": [
+     "Out of the box, how many times do ChatOpenAI and ChatOllama retry a failed API request?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/models::001",
+     "langchain/models::015",
+     "deepagents/fault-tolerance::004",
+     "concepts/providers-and-models::002",
+     "deepagents/models::002"
+    ]
+   },
+   {
+    "id": "q008",
+    "queries": [
+     "How do I build a deep agent that has no `task` delegation tool at all?"
+    ],
+    "rank": 6,
+    "top5": [
+     "deepagents/deep-research::002",
+     "deepagents/overview::006",
+     "langchain/deep-agent-from-scratch::000",
+     "concepts/products::002",
+     "deepagents/overview::001"
+    ]
+   },
+   {
+    "id": "q009",
+    "queries": [
+     "If I leave the url field out of an async subagent spec, how does the supervisor communicate with that subagent?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/async-subagents::001",
+     "deepagents/async-subagents::000",
+     "deepagents/async-subagents::003",
+     "deepagents/async-subagents::005",
+     "deepagents/async-subagents::006"
+    ]
+   },
+   {
+    "id": "q010",
+    "queries": [
+     "Did the default output-token cap of the Anthropic chat integration change with LangChain v1, and how do I get the old behavior back?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::010",
+     "python/migrate/langchain-v1::009",
+     "python/releases/changelog::008",
+     "python/migrate/langchain-v1::008",
+     "python/releases/langchain-v1::002"
+    ]
+   },
+   {
+    "id": "q011",
+    "queries": [
+     "When a new major version of LangChain/LangGraph is released, what support does the previous major version still get, and for how long?"
+    ],
+    "rank": 1,
+    "top5": [
+     "versioning::001",
+     "release-policy::003",
+     "release-policy::001",
+     "release-policy::000",
+     "langchain/philosophy::002"
+    ]
+   },
+   {
+    "id": "q012",
+    "queries": [
+     "My node invokes the same subgraph twice and fails because that subgraph was compiled with checkpointer=True. I need interrupts inside it but not persistence across calls. What should I do?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/use-subgraphs::011",
+     "langchain/multi-agent/subagents::009",
+     "langgraph/use-subgraphs::012",
+     "langgraph/use-subgraphs::006"
+    ]
+   },
+   {
+    "id": "q013",
+    "queries": [
+     "Is there a property on LangChain/LangGraph exceptions that tells me which documented error code they correspond to?"
+    ],
+    "rank": 1,
+    "top5": [
+     "common-errors::000",
+     "langchain/models::015",
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/overview::000",
+     "langchain/middleware/built-in::001"
+    ]
+   },
+   {
+    "id": "q014",
+    "queries": [
+     "How is episodic memory usually implemented for agents in practice?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::003",
+     "concepts/memory::002",
+     "concepts/memory::001",
+     "deepagents/code/memory-and-skills::000",
+     "deepagents/memory::007"
+    ]
+   },
+   {
+    "id": "q015",
+    "queries": [
+     "I split markdown by headers and then ran RecursiveCharacterTextSplitter on the result, but chunk_overlap seems to have no effect. What am I doing wrong?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/splitters/markdown_header_metadata_splitter::003",
+     "python/integrations/splitters/markdown_header_metadata_splitter::004",
+     "langchain/chunking::001",
+     "python/integrations/splitters/split_html::004",
+     "python/integrations/splitters/split_html::008"
+    ]
+   },
+   {
+    "id": "q016",
+    "queries": [
+     "If the schema of my langchain-postgres PGVector store changes, is there a way to migrate the existing data?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvector::001",
+     "python/migrate/langchain-v1::000"
+    ]
+   },
+   {
+    "id": "q017",
+    "queries": [
+     "Which cross-encoder model do the docs suggest as a good multilingual default for reranking with CrossEncoderReranker?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/document_transformers/cross_encoder_reranker::001",
+     "python/integrations/document_transformers/cross_encoder_reranker::000",
+     "python/integrations/embeddings/sentence_transformers::002",
+     "python/integrations/document_transformers/cross_encoder_reranker::002",
+     "python/integrations/vectorstores/sap_hanavector::007"
+    ]
+   },
+   {
+    "id": "q018",
+    "queries": [
+     "Can I time travel back to a point between two nodes inside a subgraph?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::003",
+     "langchain/frontend/time-travel::000",
+     "langgraph/graph-api::003",
+     "langgraph/use-time-travel::000",
+     "langgraph/use-subgraphs::000"
+    ]
+   },
+   {
+    "id": "q019",
+    "queries": [
+     "Can I pass a raw JSON Schema dict directly as response_format to create_agent and let it pick the structured-output strategy?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/structured-output::000",
+     "deepagents/customization::010",
+     "langchain/structured-output::003",
+     "langchain/structured-output::001",
+     "python/migrate/langchain-v1::008"
+    ]
+   },
+   {
+    "id": "q020",
+    "queries": [
+     "How do I get the Deep Agents Code CLI to auto-approve routine actions instead of prompting every time, and make that my default?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/approval-modes::000",
+     "deepagents/code/approval-modes::002",
+     "deepagents/code/cli-reference::000",
+     "deepagents/code/config-file::010",
+     "deepagents/code/configuration::006"
+    ]
+   },
+   {
+    "id": "q021",
+    "queries": [
+     "A reviewer wants to deny a side-effecting tool call paused by the HITL middleware. Should I send a 'respond' decision or a 'reject' decision?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/human-in-the-loop::000",
+     "deepagents/human-in-the-loop::001",
+     "langchain/frontend/human-in-the-loop::001",
+     "concepts/human-in-the-loop::000",
+     "deepagents/human-in-the-loop::004"
+    ]
+   },
+   {
+    "id": "q022",
+    "queries": [
+     "My deep agent runs code in a sandbox and needs to call an authenticated API. Is it fine to inject the API key into the sandbox as an environment variable?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/sandboxes::012",
+     "deepagents/going-to-production::010",
+     "deepagents/frontend/sandbox::000",
+     "deepagents/sandboxes::002",
+     "deepagents/code/remote-sandboxes::000"
+    ]
+   },
+   {
+    "id": "q023",
+    "queries": [
+     "I keep hitting MODEL_RATE_LIMIT. What does the error guide recommend, and how do I actually throttle requests from a Python chat model?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/errors/MODEL_RATE_LIMIT::000",
+     "deepagents/fault-tolerance::003",
+     "langchain/models::015",
+     "langchain/models::001",
+     "langchain/middleware/built-in::011"
+    ]
+   },
+   {
+    "id": "q024",
+    "queries": [
+     "With default settings, will ModelRetryMiddleware retry a call that failed because my API key is invalid, and what does the agent do when the model call ultimately fails?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::004",
+     "langchain/middleware/built-in::005",
+     "langchain/middleware/built-in::003",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::001"
+    ]
+   },
+   {
+    "id": "q025",
+    "queries": [
+     "If I create a deep agent without specifying a backend, will a file it writes in one conversation thread be visible in a different thread?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/backends::001",
+     "deepagents/backends::007",
+     "deepagents/going-to-production::005",
+     "deepagents/customization::008",
+     "deepagents/backends::003"
+    ]
+   },
+   {
+    "id": "q026",
+    "queries": [
+     "I'm moving off create_react_agent. My code passed `prompt=` and used `HumanInterruptConfig`. What are the replacements?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::002",
+     "python/migrate/langgraph-v1::000",
+     "python/migrate/langchain-v1::003",
+     "python/migrate/langgraph-v1::001",
+     "deepagents/going-to-production::012"
+    ]
+   },
+   {
+    "id": "q027",
+    "queries": [
+     "Two nodes run in parallel and both write the same state key, and LangGraph raises an error. How do I fix it, and could I instead have both nodes return Overwrite for that key?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/graph-api::006",
+     "python/releases/changelog::006",
+     "langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE::000",
+     "langgraph/graph-api-control-flow::001"
+    ]
+   },
+   {
+    "id": "q028",
+    "queries": [
+     "What's the default recursion limit for a plain LangGraph StateGraph compared with an agent built with create_agent?"
+    ],
+    "rank": 4,
+    "top5": [
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "python/releases/langgraph-v1::000",
+     "langgraph/graph-api-control-flow::005",
+     "langgraph/graph-api::006",
+     "langgraph/graph-api-control-flow::004"
+    ]
+   },
+   {
+    "id": "q029",
+    "queries": [
+     "I got MISSING_CHECKPOINTER, so I passed InMemorySaver to compile(). Now conversations vanish whenever my server restarts. What should I use instead?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MISSING_CHECKPOINTER::000",
+     "langgraph/persistence::000",
+     "langgraph/persistence::001",
+     "langgraph/stores::002",
+     "langchain/test/unit-testing::002"
+    ]
+   },
+   {
+    "id": "q030",
+    "queries": [
+     "My node calls an external API to create a record and then calls interrupt(). After resuming I end up with duplicate records. Why, and how should I restructure the node?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::001",
+     "langgraph/interrupts::011",
+     "langgraph/interrupts::008",
+     "langgraph/interrupts::000",
+     "python/migrate/langgraph-supervisor::002"
+    ]
+   },
+   {
+    "id": "q031",
+    "queries": [
+     "I want my agent to remember facts about each user and later look them up by meaning rather than exact match. What type of memory is that, and how do I configure a LangGraph store to support it?"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::001",
+     "langchain/short-term-memory::000",
+     "deepagents/memory::004",
+     "langgraph/stores::000",
+     "langgraph/persistence::000"
+    ]
+   },
+   {
+    "id": "q032",
+    "queries": [
+     "If I fork a thread by calling update_state on an old checkpoint, does that wipe the later history, and are the values I pass merged through reducers or written as-is?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::001",
+     "langgraph/checkpointers::007",
+     "langgraph/checkpointers::005",
+     "langgraph/checkpointers::001",
+     "langgraph/checkpointers::006"
+    ]
+   },
+   {
+    "id": "q033",
+    "queries": [
+     "I want to use Postgres both for my PGVector vector store and for my agent's conversation checkpoints. What packages do I install, and what driver do they rely on?"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/azure_db_for_postgresql::000",
+     "python/integrations/vectorstores/index::005"
+    ]
+   },
+   {
+    "id": "q034",
+    "queries": [
+     "Do custom subagents in a deep agent automatically get the main agent's skills and its filesystem permission rules?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/skills::011",
+     "deepagents/subagents::003",
+     "deepagents/subagents::000",
+     "deepagents/code/subagents::000",
+     "deepagents/overview::003"
+    ]
+   },
+   {
+    "id": "q045",
+    "queries": [
+     "How do I add memory to my agent?"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/memory::002",
+     "langchain/short-term-memory::001",
+     "deepagents/code/memory-and-skills::000",
+     "langgraph/add-memory::000",
+     "python/integrations/middleware/anthropic::007"
+    ]
+   },
+   {
+    "id": "q046",
+    "queries": [
+     "How do I make things retry automatically when they fail?"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::003",
+     "langgraph/fault-tolerance::001",
+     "langchain/middleware/built-in::004",
+     "langgraph/fault-tolerance::000",
+     "deepagents/fault-tolerance::000"
+    ]
+   },
+   {
+    "id": "q047",
+    "queries": [
+     "How do I cap how many steps my agent can take?"
+    ],
+    "rank": null,
+    "top5": [
+     "langchain/agents::002",
+     "langgraph/thinking-in-graph-api::000",
+     "deepagents/deep-research::002",
+     "deepagents/rubric::000",
+     "langchain/multi-agent/handoffs::005"
+    ]
+   },
+   {
+    "id": "q048",
+    "queries": [
+     "How do I make the agent wait for my approval before it runs a tool?"
+    ],
+    "rank": 3,
+    "top5": [
+     "concepts/human-in-the-loop::000",
+     "deepagents/code/approval-modes::000",
+     "deepagents/human-in-the-loop::006",
+     "concepts/human-in-the-loop::001",
+     "concepts/human-in-the-loop::003"
+    ]
+   },
+   {
+    "id": "q049",
+    "queries": [
+     "How do skills work?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/skills::003",
+     "deepagents/skills::012",
+     "deepagents/code/memory-and-skills::001",
+     "deepagents/skills::000",
+     "deepagents/context-engineering::001"
+    ]
+   },
+   {
+    "id": "q050",
+    "queries": [
+     "How do I connect an MCP server?"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/code/mcp-tools::000",
+     "langchain/mcp/index::000",
+     "deepagents/code/mcp-tools::009",
+     "langchain/mcp/connections::001",
+     "deepagents/code/mcp-tools::008"
+    ]
+   }
+  ],
+  "hybrid + rerank + query rewrite (default pipeline)": [
+   {
+    "id": "q001",
+    "queries": [
+     "LangGraph interrupt() typed schema for resume values version requirement JSON Schema dict validation"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::002",
+     "langgraph/interrupts::000",
+     "langgraph/interrupts::001",
+     "langchain/human-in-the-loop::006",
+     "langgraph/streaming::014"
+    ]
+   },
+   {
+    "id": "q002",
+    "queries": [
+     "LangGraph durability modes sync async exit checkpoint performance"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/checkpointers::008",
+     "langgraph/checkpointers::009",
+     "langgraph/persistence::000",
+     "langgraph/add-memory::003",
+     "langgraph/checkpointers::011"
+    ]
+   },
+   {
+    "id": "q003",
+    "queries": [
+     "PostgresSaver checkpointer thread_id maximum length database error"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/persistence::001",
+     "langgraph/add-memory::001",
+     "langgraph/add-memory::032",
+     "langgraph/checkpointers::001",
+     "langgraph/checkpointers::009"
+    ]
+   },
+   {
+    "id": "q004",
+    "queries": [
+     "get_stream_writer not working in async node Python 3.10 LangGraph",
+     "LangGraph stream writer alternative for async nodes Python < 3.11 config parameter"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/streaming::006",
+     "langgraph/streaming::015",
+     "langgraph/streaming::011",
+     "langgraph/streaming::000",
+     "langgraph/streaming::012"
+    ]
+   },
+   {
+    "id": "q005",
+    "queries": [
+     "LangGraph per-node timeout TimeoutPolicy synchronous node function"
+    ],
+    "rank": 3,
+    "top5": [
+     "langgraph/graph-api-nodes::001",
+     "python/releases/changelog::006",
+     "langgraph/fault-tolerance::004",
+     "langgraph/fault-tolerance::005",
+     "langgraph/fault-tolerance::000"
+    ]
+   },
+   {
+    "id": "q006",
+    "queries": [
+     "LangChain @tool reserved parameter names config runtime ToolRuntime RunnableConfig injection"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/tools::003",
+     "langchain/runtime::000",
+     "langchain/runtime::001",
+     "langchain/short-term-memory::006",
+     "langchain/models::018"
+    ]
+   },
+   {
+    "id": "q007",
+    "queries": [
+     "ChatOpenAI ChatOllama default max_retries retry failed API requests",
+     "ChatOpenAI max_retries default value",
+     "ChatOllama retry behavior default"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/models::001",
+     "langgraph/fault-tolerance::001",
+     "langchain/middleware/built-in::004",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::005"
+    ]
+   },
+   {
+    "id": "q008",
+    "queries": [
+     "Deep Agents create_deep_agent without task subagent delegation tool"
+    ],
+    "rank": 3,
+    "top5": [
+     "deepagents/overview::006",
+     "langchain/deep-agent-from-scratch::000",
+     "deepagents/subagents::000",
+     "deepagents/frontend/overview::000",
+     "deepagents/streaming::000"
+    ]
+   },
+   {
+    "id": "q009",
+    "queries": [
+     "Deep Agents async subagent spec without url field supervisor communication"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/code/subagents::000",
+     "deepagents/async-subagents::001",
+     "deepagents/async-subagents::005",
+     "deepagents/async-subagents::000",
+     "deepagents/async-subagents::002"
+    ]
+   },
+   {
+    "id": "q010",
+    "queries": [
+     "ChatAnthropic default max_tokens output token limit change LangChain v1 restore previous behavior",
+     "ChatAnthropic max_tokens parameter default value langchain-anthropic"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langchain-v1::010",
+     "langchain/quickstart::006",
+     "python/integrations/middleware/anthropic::002",
+     "deepagents/code/providers::007",
+     "python/integrations/middleware/anthropic::001"
+    ]
+   },
+   {
+    "id": "q011",
+    "queries": [
+     "LangChain LangGraph major version release policy support duration for previous major version"
+    ],
+    "rank": 2,
+    "top5": [
+     "release-policy::003",
+     "versioning::001",
+     "release-policy::000",
+     "release-policy::001",
+     "release-policy::004"
+    ]
+   },
+   {
+    "id": "q012",
+    "queries": [
+     "LangGraph subgraph checkpointer=True vs None vs False interrupts persistence across invocations",
+     "LangGraph invoke same subgraph twice from a node error checkpointer",
+     "LangGraph interrupt inside subgraph requires checkpointer"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/MULTIPLE_SUBGRAPHS::000",
+     "langgraph/use-subgraphs::011",
+     "langchain/multi-agent/subagents::009",
+     "langgraph/use-subgraphs::012",
+     "langgraph/use-subgraphs::006"
+    ]
+   },
+   {
+    "id": "q013",
+    "queries": [
+     "LangChain exception error code property troubleshooting reference"
+    ],
+    "rank": 1,
+    "top5": [
+     "common-errors::000",
+     "deepagents/fault-tolerance::005",
+     "langchain/middleware/built-in::001",
+     "langchain/models::015",
+     "python/migrate/langchain-v1::007"
+    ]
+   },
+   {
+    "id": "q014",
+    "queries": [
+     "episodic memory implementation for agents LangGraph long-term memory store",
+     "episodic memory few-shot examples agent memory LangMem"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::003",
+     "concepts/memory::001",
+     "concepts/memory::002",
+     "langchain/long-term-memory::000",
+     "langgraph/add-memory::000"
+    ]
+   },
+   {
+    "id": "q015",
+    "queries": [
+     "RecursiveCharacterTextSplitter chunk_overlap has no effect after MarkdownHeaderTextSplitter",
+     "RecursiveCharacterTextSplitter chunk_size chunk_overlap how overlap is applied",
+     "MarkdownHeaderTextSplitter output documents split with RecursiveCharacterTextSplitter"
+    ],
+    "rank": 2,
+    "top5": [
+     "python/integrations/splitters/split_html::004",
+     "python/integrations/splitters/markdown_header_metadata_splitter::004",
+     "python/integrations/splitters/markdown_header_metadata_splitter::003",
+     "python/integrations/splitters/split_html::008",
+     "langchain/chunking::001"
+    ]
+   },
+   {
+    "id": "q016",
+    "queries": [
+     "langchain-postgres PGVector migrate existing data when table schema changes",
+     "langchain-postgres PGVector custom metadata columns schema migration",
+     "PGVector collection embedding table migration langchain_postgres"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "python/integrations/vectorstores/pgvector::001",
+     "python/integrations/vectorstores/index::005",
+     "python/integrations/vectorstores/pgvectorstore::001"
+    ]
+   },
+   {
+    "id": "q017",
+    "queries": [
+     "CrossEncoderReranker multilingual cross-encoder model recommendation"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/integrations/document_transformers/cross_encoder_reranker::001",
+     "python/integrations/document_transformers/cross_encoder_reranker::000",
+     "python/integrations/embeddings/sentence_transformers::002",
+     "python/integrations/document_transformers/cross_encoder_reranker::002",
+     "python/integrations/embeddings/index::002"
+    ]
+   },
+   {
+    "id": "q018",
+    "queries": [
+     "LangGraph time travel replay from checkpoint inside subgraph between nodes"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/use-time-travel::000",
+     "langchain/frontend/time-travel::000",
+     "langgraph/use-time-travel::003",
+     "langgraph/checkpointers::000",
+     "langgraph/checkpointers::002"
+    ]
+   },
+   {
+    "id": "q019",
+    "queries": [
+     "create_agent response_format raw JSON Schema dict automatic structured output strategy"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/structured-output::000",
+     "deepagents/customization::010",
+     "langchain/structured-output::002",
+     "langchain/structured-output::004",
+     "langchain/structured-output::001"
+    ]
+   },
+   {
+    "id": "q020",
+    "queries": [
+     "Deep Agents CLI auto-approve tool calls default configuration",
+     "Deep Agents CLI human-in-the-loop approval prompts settings persist default"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/code/cli-reference::000",
+     "deepagents/code/approval-modes::002",
+     "deepagents/customization::009",
+     "deepagents/human-in-the-loop::000",
+     "deepagents/code/config-file::010"
+    ]
+   },
+   {
+    "id": "q021",
+    "queries": [
+     "human-in-the-loop middleware reject vs respond decision type denying tool call interrupt"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/human-in-the-loop::000",
+     "deepagents/human-in-the-loop::001",
+     "langchain/frontend/human-in-the-loop::001",
+     "langchain/human-in-the-loop::008",
+     "concepts/human-in-the-loop::000"
+    ]
+   },
+   {
+    "id": "q022",
+    "queries": [
+     "Deep Agents sandbox pass API key secret environment variable security",
+     "Deep Agents sandbox backend authenticated API calls credentials best practices"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/code/credentials::000",
+     "deepagents/sandboxes::012",
+     "deepagents/code/remote-sandboxes::000",
+     "deepagents/sandboxes::000",
+     "deepagents/code/credentials::002"
+    ]
+   },
+   {
+    "id": "q023",
+    "queries": [
+     "MODEL_RATE_LIMIT error handling and rate limiting chat models in Python (InMemoryRateLimiter)",
+     "MODEL_RATE_LIMIT error troubleshooting guide",
+     "configure rate_limiter parameter on BaseChatModel requests per second"
+    ],
+    "rank": 2,
+    "top5": [
+     "deepagents/fault-tolerance::003",
+     "langchain/errors/MODEL_RATE_LIMIT::000",
+     "langchain/models::015",
+     "langchain/models::001",
+     "deepagents/fault-tolerance::001"
+    ]
+   },
+   {
+    "id": "q024",
+    "queries": [
+     "ModelRetryMiddleware default settings retry on failure non-retryable errors invalid API key behavior when model call fails",
+     "ModelRetryMiddleware on_failure default continue error handling agent",
+     "ModelRetryMiddleware retry_on exceptions max_retries backoff defaults"
+    ],
+    "rank": 1,
+    "top5": [
+     "langchain/middleware/built-in::004",
+     "langchain/middleware/built-in::005",
+     "deepagents/fault-tolerance::004",
+     "langchain/middleware/built-in::003",
+     "deepagents/fault-tolerance::001"
+    ]
+   },
+   {
+    "id": "q025",
+    "queries": [
+     "deep agents default backend file persistence across threads StateBackend"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/backends::007",
+     "deepagents/going-to-production::005",
+     "deepagents/backends::001",
+     "deepagents/backends::003",
+     "deepagents/customization::008"
+    ]
+   },
+   {
+    "id": "q026",
+    "queries": [
+     "migrate from create_react_agent prompt parameter replacement LangGraph create_agent system_prompt",
+     "HumanInterruptConfig replacement HumanInterrupt LangGraph interrupt human-in-the-loop migration"
+    ],
+    "rank": 1,
+    "top5": [
+     "python/migrate/langgraph-v1::000",
+     "python/migrate/langgraph-supervisor::001",
+     "python/migrate/langchain-v1::002",
+     "python/migrate/langgraph-v1::001",
+     "python/migrate/langchain-v1::004"
+    ]
+   },
+   {
+    "id": "q027",
+    "queries": [
+     "LangGraph InvalidUpdateError multiple nodes update same state key in parallel fix with reducer or Overwrite",
+     "LangGraph Overwrite type return from node to bypass reducer",
+     "LangGraph Annotated state key reducer operator.add for parallel branches"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE::000",
+     "langgraph/graph-api::001",
+     "langgraph/graph-api-control-flow::001",
+     "langgraph/graph-api-state::000",
+     "langgraph/pregel::005"
+    ]
+   },
+   {
+    "id": "q028",
+    "queries": [
+     "default recursion_limit LangGraph StateGraph compared with create_agent",
+     "LangGraph recursion limit default value GraphRecursionError",
+     "create_agent recursion limit default langchain agents"
+    ],
+    "rank": 4,
+    "top5": [
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "deepagents/code/configuration::014",
+     "langgraph/graph-api-control-flow::005",
+     "langgraph/graph-api::006",
+     "langgraph/graph-api-control-flow::004"
+    ]
+   },
+   {
+    "id": "q029",
+    "queries": [
+     "LangGraph production checkpointer persistent storage PostgresSaver SqliteSaver compile checkpointer"
+    ],
+    "rank": 3,
+    "top5": [
+     "langgraph/checkpointers::009",
+     "langgraph/add-memory::001",
+     "langgraph/persistence::001",
+     "langgraph/errors/MISSING_CHECKPOINTER::000",
+     "langgraph/persistence::000"
+    ]
+   },
+   {
+    "id": "q030",
+    "queries": [
+     "LangGraph interrupt resume node re-executes side effects duplicate external API call idempotency",
+     "LangGraph interrupt() human-in-the-loop node restructuring side effects after resume"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/interrupts::000",
+     "langchain/human-in-the-loop::006",
+     "langgraph/use-time-travel::002",
+     "langgraph/interrupts::008",
+     "langgraph/interrupts::011"
+    ]
+   },
+   {
+    "id": "q031",
+    "queries": [
+     "LangGraph store semantic search configure embeddings index long-term memory",
+     "LangGraph long-term memory user-specific facts semantic memory type"
+    ],
+    "rank": 1,
+    "top5": [
+     "concepts/memory::001",
+     "langgraph/add-memory::018",
+     "langchain/long-term-memory::000",
+     "concepts/context::003",
+     "langgraph/add-memory::000"
+    ]
+   },
+   {
+    "id": "q032",
+    "queries": [
+     "LangGraph update_state on past checkpoint fork thread behavior later history reducers",
+     "LangGraph update_state how values are applied with channel reducers versus overwrite"
+    ],
+    "rank": 3,
+    "top5": [
+     "langgraph/graph-api-state::000",
+     "langgraph/graph-api::001",
+     "langgraph/use-time-travel::001",
+     "langgraph/pregel::002",
+     "langgraph/graph-api-state::001"
+    ]
+   },
+   {
+    "id": "q033",
+    "queries": [
+     "install langchain-postgres PGVector and langgraph-checkpoint-postgres packages and required Postgres driver (psycopg, psycopg3, asyncpg)",
+     "LangGraph PostgresSaver checkpointer installation and psycopg connection setup",
+     "langchain-postgres PGVector vector store connection string and driver"
+    ],
+    "rank": 2,
+    "top5": [
+     "python/integrations/vectorstores/pgvectorstore::001",
+     "python/integrations/vectorstores/pgvector::000",
+     "python/integrations/vectorstores/pgvectorstore::000",
+     "langgraph/add-memory::001",
+     "python/integrations/vectorstores/index::005"
+    ]
+   },
+   {
+    "id": "q034",
+    "queries": [
+     "Deep Agents custom subagents inherit skills from main agent and filesystem permissions",
+     "Deep Agents subagents skills configuration",
+     "Deep Agents filesystem permissions subagents"
+    ],
+    "rank": 7,
+    "top5": [
+     "deepagents/skills::011",
+     "deepagents/overview::003",
+     "deepagents/code/subagents::000",
+     "deepagents/context-engineering::005",
+     "deepagents/context-engineering::000"
+    ]
+   },
+   {
+    "id": "q045",
+    "queries": [
+     "how to add memory to an agent LangGraph checkpointer short-term memory",
+     "long-term memory store LangGraph agent cross-thread"
+    ],
+    "rank": 2,
+    "top5": [
+     "langgraph/add-memory::000",
+     "langchain/short-term-memory::000",
+     "langchain/short-term-memory::001",
+     "langchain/long-term-memory::000",
+     "concepts/memory::000"
+    ]
+   },
+   {
+    "id": "q046",
+    "queries": [
+     "how to add automatic retry on failure to runnables, chat models, and LangGraph nodes (retry policy, with_retry, RetryPolicy)",
+     "LangGraph RetryPolicy add_node retry_policy parameters",
+     "LangChain Runnable with_retry stop_after_attempt wait_exponential_jitter"
+    ],
+    "rank": 1,
+    "top5": [
+     "langgraph/fault-tolerance::001",
+     "langgraph/fault-tolerance::000",
+     "langgraph/fault-tolerance::002",
+     "langgraph/graph-api-nodes::001",
+     "langgraph/fault-tolerance::004"
+    ]
+   },
+   {
+    "id": "q047",
+    "queries": [
+     "limit maximum number of agent steps recursion_limit LangGraph create_agent"
+    ],
+    "rank": 3,
+    "top5": [
+     "langgraph/errors/GRAPH_RECURSION_LIMIT::000",
+     "langgraph/graph-api-control-flow::004",
+     "langchain/middleware/built-in::011",
+     "deepagents/code/configuration::014",
+     "langgraph/graph-api-control-flow::005"
+    ]
+   },
+   {
+    "id": "q048",
+    "queries": [
+     "human-in-the-loop approval before tool execution in LangChain agents"
+    ],
+    "rank": 4,
+    "top5": [
+     "langchain/guardrails::002",
+     "concepts/human-in-the-loop::000",
+     "langchain/middleware/built-in::010",
+     "deepagents/human-in-the-loop::006",
+     "concepts/human-in-the-loop::003"
+    ]
+   },
+   {
+    "id": "q049",
+    "queries": [
+     "how skills work in Deep Agents (SKILL.md, progressive disclosure, skills directory)"
+    ],
+    "rank": 1,
+    "top5": [
+     "deepagents/skills::003",
+     "deepagents/skills::005",
+     "langchain/multi-agent/skills::000",
+     "deepagents/code/memory-and-skills::001",
+     "deepagents/skills::006"
+    ]
+   },
+   {
+    "id": "q050",
+    "queries": [
+     "how to connect an MCP server with LangChain MCP adapters client setup"
+    ],
+    "rank": 2,
+    "top5": [
+     "python/migrate/langchain-mcp-adapters::002",
+     "langchain/mcp/index::000",
+     "python/migrate/langchain-mcp-adapters::000",
+     "python/migrate/langchain-mcp-adapters::001",
+     "langchain/mcp/connections::000"
+    ]
+   }
+  ]
+ }
+}

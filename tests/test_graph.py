@@ -91,3 +91,23 @@ def test_conversation_memory_persists_messages_across_turns():
     graph.invoke({"messages": [HumanMessage("how do I use interrupt?")]}, cfg)
     msgs = graph.get_state(cfg).values["messages"]
     assert [m.type for m in msgs] == ["human", "ai", "human", "ai"]
+
+
+def test_rewrite_keeps_original_question_and_sub_queries():
+    from agent.state import RouteDecision
+
+    def route(prompt):
+        return RouteDecision(
+            route="docs",
+            reason="multi-part",
+            search_query="SqliteSaver checkpointer persistence",
+            sub_queries=["interrupt resume Command"],
+        )
+
+    spy = SpyRetriever()
+    run(ScriptedLLM(route=route), "how do I save state and resume?", retriever=spy)
+    assert spy.queries[0] == [
+        "how do I save state and resume?",
+        "SqliteSaver checkpointer persistence",
+        "interrupt resume Command",
+    ]
