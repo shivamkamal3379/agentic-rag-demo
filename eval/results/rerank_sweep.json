@@ -1,0 +1,109 @@
+{
+ "kind": "rerank_sweep",
+ "timestamp": "20261215-190311",
+ "n": 40,
+ "summary": {
+  "hybrid, no rerank": {
+   "hit@1": 0.825,
+   "hit@5": 0.975,
+   "MRR@10": 0.8733333333333333,
+   "rerank_ms_p50": 0.0
+  },
+  "ms-marco-MiniLM-L-6-v2, top 10, replaces order": {
+   "hit@1": 0.75,
+   "hit@5": 0.95,
+   "MRR@10": 0.8320833333333333,
+   "rerank_ms_p50": 915.9556499944301
+  },
+  "ms-marco-MiniLM-L-6-v2, top 10, fused with hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@5": 0.95,
+   "MRR@10": 0.8770833333333333,
+   "rerank_ms_p50": 915.9556499944301
+  },
+  "ms-marco-MiniLM-L-6-v2, top 20, replaces order": {
+   "hit@1": 0.75,
+   "hit@5": 0.9,
+   "MRR@10": 0.8248511904761905,
+   "rerank_ms_p50": 1743.5035999951651
+  },
+  "ms-marco-MiniLM-L-6-v2, top 20, fused with hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@5": 0.95,
+   "MRR@10": 0.8752380952380953,
+   "rerank_ms_p50": 1743.5035999951651
+  },
+  "ms-marco-MiniLM-L-6-v2, top 30, replaces order": {
+   "hit@1": 0.75,
+   "hit@5": 0.925,
+   "MRR@10": 0.8262797619047619,
+   "rerank_ms_p50": 2323.4250000095926
+  },
+  "ms-marco-MiniLM-L-6-v2, top 30, fused with hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@5": 0.95,
+   "MRR@10": 0.8711111111111111,
+   "rerank_ms_p50": 2323.4250000095926
+  },
+  "ms-marco-MiniLM-L-12-v2, top 10, replaces order": {
+   "hit@1": 0.775,
+   "hit@5": 0.95,
+   "MRR@10": 0.8411111111111111,
+   "rerank_ms_p50": 1538.5170499939704
+  },
+  "ms-marco-MiniLM-L-12-v2, top 10, fused with hybrid (RRF)": {
+   "hit@1": 0.8,
+   "hit@5": 0.95,
+   "MRR@10": 0.8635416666666667,
+   "rerank_ms_p50": 1538.5170499939704
+  },
+  "ms-marco-MiniLM-L-12-v2, top 20, replaces order": {
+   "hit@1": 0.775,
+   "hit@5": 0.9,
+   "MRR@10": 0.8285714285714285,
+   "rerank_ms_p50": 3112.990549998358
+  },
+  "ms-marco-MiniLM-L-12-v2, top 20, fused with hybrid (RRF)": {
+   "hit@1": 0.8,
+   "hit@5": 0.95,
+   "MRR@10": 0.8629166666666667,
+   "rerank_ms_p50": 3112.990549998358
+  },
+  "bge-reranker-base, top 10, replaces order": {
+   "hit@1": 0.8,
+   "hit@5": 0.95,
+   "MRR@10": 0.8633333333333333,
+   "rerank_ms_p50": 4573.570849985117
+  },
+  "bge-reranker-base, top 10, fused with hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@5": 0.95,
+   "MRR@10": 0.8833333333333333,
+   "rerank_ms_p50": 4573.570849985117
+  },
+  "bge-reranker-base, top 20, replaces order": {
+   "hit@1": 0.775,
+   "hit@5": 0.925,
+   "MRR@10": 0.8416666666666667,
+   "rerank_ms_p50": 9093.395549993147
+  },
+  "bge-reranker-base, top 20, fused with hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@5": 0.95,
+   "MRR@10": 0.8822916666666667,
+   "rerank_ms_p50": 9093.395549993147
+  },
+  "bge-reranker-base, top 30, replaces order": {
+   "hit@1": 0.75,
+   "hit@5": 0.925,
+   "MRR@10": 0.8270833333333333,
+   "rerank_ms_p50": 14273.07040001324
+  },
+  "bge-reranker-base, top 30, fused with hybrid (RRF)": {
+   "hit@1": 0.825,
+   "hit@5": 0.95,
+   "MRR@10": 0.8816666666666667,
+   "rerank_ms_p50": 14273.07040001324
+  }
+ }
+}
