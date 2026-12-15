@@ -63,8 +63,8 @@ class Settings(BaseSettings):
     use_dense: bool = True
     use_rerank: bool = True
     use_query_rewrite: bool = True
-    # Search with the user's own wording as well as the rewrite. Without it hit@1 dropped from
-    # 0.825 to 0.575 on the golden set (rewrites drift from the docs' exact terms).
+    # Search with the user's own wording as well as the rewrite: on the golden set hit@1 was
+    # 0.750 with it and 0.650 without it (rewrites drift from the docs' exact terms).
     rewrite_keep_original: bool = True
     min_relevant_docs: int = 1  # grade_documents threshold before a retry
 
