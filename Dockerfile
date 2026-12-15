@@ -6,9 +6,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /usr/local/bin/uv
 
 WORKDIR /app
-COPY pyproject.toml uv.lock README.md ./
-# CPU-only torch (configured in pyproject) keeps the image ~1.5 GB instead of ~6 GB
+COPY pyproject.toml uv.lock ./
+# CPU-only torch (configured in pyproject): no CUDA libraries in the image
 RUN uv sync --frozen --no-dev --no-install-project
+COPY README.md ./
 COPY core core
 COPY ingest ingest
 COPY retrieval retrieval
