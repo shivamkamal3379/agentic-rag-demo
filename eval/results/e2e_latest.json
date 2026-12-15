@@ -1,0 +1,1647 @@
+{
+ "kind": "e2e",
+ "timestamp": "20261215-202558",
+ "settings": {
+  "llm_provider": "custom",
+  "llm_model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "final_top_k": 5,
+  "concurrent_questions": 4
+ },
+ "summary": {
+  "n": 50,
+  "agent_errors": 0,
+  "judge_errors": 0,
+  "faithfulness": 0.9625,
+  "relevance_answered": 0.9,
+  "relevance_all_answerable": 0.9117647058823529,
+  "relevance_factual": 0.9545454545454546,
+  "relevance_multi_hop": 0.8333333333333334,
+  "citation_hit_rate": 0.9705882352941176,
+  "refusal_accuracy_unanswerable": 0.9,
+  "false_refusal_rate_answerable": 0,
+  "ambiguous_clarified": 0,
+  "latency_ms_p50": 12809.930020000007,
+  "latency_ms_p95": 19441.73353099992,
+  "wall_latency_ms_p50": 21009.6105975,
+  "wall_latency_ms_p95": 33664.92704799998,
+  "latency_ms_p50_by_route": {
+   "docs": 12809.930020000007
+  },
+  "avg_llm_calls": 4.1,
+  "avg_input_tokens": 17209.46,
+  "avg_output_tokens": 1290.36,
+  "avg_cost_usd": 0.00356264,
+  "total_cost_usd": 0.17813199999999996
+ },
+ "per_question": [
+  {
+   "id": "q001",
+   "type": "factual",
+   "question": "What version of langgraph do I need to attach a typed schema to interrupt() for resume values, and if I pass a plain JSON Schema dict instead, are resume values validated?",
+   "route": "docs",
+   "answer": "Interrupt response schemas require `langgraph>=1.2.12` [1].\n\nIf you pass a plain JSON Schema dictionary as `response_schema`, resume values are not validated against it. LangGraph exposes the dictionary unchanged but does not validate resume values against it [1].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Interrupts",
+     "section": "Interrupts > Define an interrupt response schema",
+     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 24928.156349999994,
+   "llm_calls": 4,
+   "input_tokens": 12826,
+   "output_tokens": 512,
+   "cost_usd": 0.001417,
+   "client_overhead_ms": 12138.6,
+   "latency_ms_excl_client": 12789.556349999993,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer states langgraph>=1.2.12 and that a JSON Schema dict is exposed unchanged but not validated, both of which the context supports and the reference matches."
+  },
+  {
+   "id": "q002",
+   "type": "factual",
+   "question": "I want the fastest checkpointing for a long-running graph and can live with losing intermediate progress if the process crashes. Which durability setting should I pass?",
+   "route": "docs",
+   "answer": "For a long-running graph where you accept losing intermediate progress on a crash, pass `durability=\"exit\"`. It gives the best performance for long-running graphs, but intermediate state is not saved, so you cannot recover from a process crash mid-execution [1].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Checkpointers",
+     "section": "Checkpointers > Durability modes",
+     "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 28907.82225700002,
+   "llm_calls": 4,
+   "input_tokens": 12226,
+   "output_tokens": 668,
+   "cost_usd": 0.002237,
+   "client_overhead_ms": 15190.5,
+   "latency_ms_excl_client": 13717.322257000022,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer recommends durability=\"exit\" and says it gives the best performance but doesn't save intermediate state, so a mid-run crash can't be recovered. Both points match the context and the reference."
+  },
+  {
+   "id": "q003",
+   "type": "factual",
+   "question": "My Postgres checkpointer throws a database error because the thread IDs I generate are very long. What's the limit?",
+   "route": "docs",
+   "answer": "The sources state the limit only as \"under 255 characters,\" so keep `thread_id` values under 255 characters [1]. If a generated ID is longer, you can truncate it, for example `str(uuid7())[:255]`, or use a UUID or hash instead [1]. The sources don't specify the exact column type or database error message.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Persistence",
+     "section": "Persistence > Troubleshooting common issues",
+     "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 27363.479338999925,
+   "llm_calls": 4,
+   "input_tokens": 12000,
+   "output_tokens": 606,
+   "cost_usd": 0.002218,
+   "client_overhead_ms": 15124.2,
+   "latency_ms_excl_client": 12239.279338999924,
+   "faithfulness": 0.5,
+   "relevance": 1.0,
+   "judge_rationale": "The answer correctly gives the under-255-characters limit and the UUID/hash suggestion, both supported by the context. However, it presents truncating with `[:255]` as a fix for over-long IDs, and the context only uses that slice in a UUID example, so this is a minor unsupported detail."
+  },
+  {
+   "id": "q004",
+   "type": "factual",
+   "question": "I'm on Python 3.10 and get_stream_writer() doesn't work inside my async node. Why, and what should I do instead?",
+   "route": "docs",
+   "answer": "On Python < 3.11, asyncio tasks don't support the `context` parameter, so LangGraph can't automatically propagate context to async code. This means `get_stream_writer` doesn't work in async nodes or tools [1][2].\n\nInstead, do the following:\n\n- **Add a `writer` parameter** to your async node or tool signature. LangGraph passes the stream writer in automatically [1][2].\n- **Pass `config` explicitly** to async LLM calls such as `ainvoke()`, because callbacks aren't propagated automatically [1].\n\n```python\nfrom langgraph.types import StreamWriter\n\nasync def generate_joke(state: State, writer: StreamWriter):\n    writer({\"custom_key\": \"Streaming custom data while generating a joke\"})\n    return {\"joke\": f\"This is a joke about {state['topic']}\"}\n```\n\nConsume the output with `stream_mode=\"custom\"` and `version=\"v2\"` [1].\n\nThe sources don't cover whether this behavior changes on Python 3.11 and later beyond noting that the limitation applies to versions below 3.11.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Streaming",
+     "section": "Streaming > Advanced > Async with Python < 3.11",
+     "url": "https://docs.langchain.com/oss/python/langgraph/streaming"
+    },
+    {
+     "n": 2,
+     "title": "Streaming",
+     "section": "Streaming > Stream modes > Custom data",
+     "url": "https://docs.langchain.com/oss/python/langgraph/streaming"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 27754.687708999994,
+   "llm_calls": 4,
+   "input_tokens": 16967,
+   "output_tokens": 1375,
+   "cost_usd": 0.003596,
+   "client_overhead_ms": 10090.3,
+   "latency_ms_excl_client": 17664.387708999995,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer matches the reference and the context: Python <3.11 asyncio tasks lack the `context` parameter, so `get_stream_writer` fails in async nodes. It says to add a `writer` argument and to pass config to async LLM calls, and every claim is supported by the retrieved context."
+  },
+  {
+   "id": "q005",
+   "type": "factual",
+   "question": "Can I put a per-node timeout on a regular synchronous node function in LangGraph?",
+   "route": "docs",
+   "answer": "No. Node timeouts only apply to **async** nodes, and setting `timeout` on a sync node fails at compile time because sync Python code can't be safely canceled in-process [1][2]. The sources don't say which other ways to handle a timeout on a sync node exist.\n\nTo wrap blocking I/O with a timeout, the docs suggest using `asyncio.to_thread` inside an async node [2]. Per-node timeouts require `langgraph>=1.2` [2][3].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Configure nodes",
+     "section": "Configure nodes > Set node timeouts",
+     "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-nodes"
+    },
+    {
+     "n": 2,
+     "title": "Fault tolerance",
+     "section": "Fault tolerance > Timeouts",
+     "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance"
+    },
+    {
+     "n": 3,
+     "title": "Changelog",
+     "section": "Changelog > `langgraph` v1.2.0",
+     "url": "https://docs.langchain.com/oss/python/releases/changelog"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22441.267784000047,
+   "llm_calls": 4,
+   "input_tokens": 17574,
+   "output_tokens": 1188,
+   "cost_usd": 0.003624,
+   "client_overhead_ms": 10520.6,
+   "latency_ms_excl_client": 11920.667784000047,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer matches the reference (no for sync nodes, compile-time rejection, use asyncio.to_thread in an async node, requires langgraph>=1.2) and every claim is supported by the context."
+  },
+  {
+   "id": "q006",
+   "type": "factual",
+   "question": "Can my @tool function take a parameter called `config` or `runtime`?",
+   "route": "docs",
+   "answer": "Yes, for `runtime`. Add `runtime: ToolRuntime` to the tool signature and `ToolNode` injects the value automatically, so it is not included in the tool schema sent to the model [1]. The examples use this exact parameter name [1][2].\n\n```python\n@tool\ndef get_last_user_message(runtime: ToolRuntime) -> str:\n    ...\n```\n\nThe sources don't say whether a parameter named `config` is allowed. They list `RunnableConfig` as a runtime component you can access, but they don't show a `config` parameter or state whether that name is reserved [2]. The sources also don't mention any other reserved parameter names.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Tools",
+     "section": "Tools > Access context > Short-term memory (State) > Access state",
+     "url": "https://docs.langchain.com/oss/python/langchain/tools"
+    },
+    {
+     "n": 2,
+     "title": "Tools",
+     "section": "Tools > Access context",
+     "url": "https://docs.langchain.com/oss/python/langchain/tools"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 23204.346379999948,
+   "llm_calls": 4,
+   "input_tokens": 19196,
+   "output_tokens": 1394,
+   "cost_usd": 0.004051,
+   "client_overhead_ms": 9645.3,
+   "latency_ms_excl_client": 13559.046379999949,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "Every claim is supported by the context, and the answer admits the sources don't say whether `config` is reserved. But it opens with \"Yes, for `runtime`\", which contradicts the reference (both names are reserved), and it doesn't give the key fact that `config` and `runtime` can't be used as tool argument names."
+  },
+  {
+   "id": "q007",
+   "type": "factual",
+   "question": "Out of the box, how many times do ChatOpenAI and ChatOllama retry a failed API request?",
+   "route": "docs",
+   "answer": "According to the documentation, ChatOpenAI and ChatAnthropic retry up to 2 times by default, while ChatOllama does not retry at all [1].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Models",
+     "section": "Models > Parameters",
+     "url": "https://docs.langchain.com/oss/python/langchain/models"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20823.672740000005,
+   "llm_calls": 4,
+   "input_tokens": 13791,
+   "output_tokens": 650,
+   "cost_usd": 0.002598,
+   "client_overhead_ms": 9021.5,
+   "latency_ms_excl_client": 11802.172740000005,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer matches the context and the reference: ChatOpenAI retries up to 2 times and ChatOllama doesn't retry. It leaves out the Google and max_retries details, but those aren't key to the question."
+  },
+  {
+   "id": "q008",
+   "type": "factual",
+   "question": "How do I build a deep agent that has no `task` delegation tool at all?",
+   "route": "docs",
+   "answer": "To build a deep agent with no `task` tool, do two things:\n\n- Set `general_purpose_subagent=GeneralPurposeSubagentProfile(enabled=False)` on the active harness profile [2][3].\n- Pass no synchronous subagents through `subagents=` on `create_deep_agent` [2].\n\nDeep Agents only attaches the subagent middleware, which provides the `task` tool, when at least one synchronous subagent exists. With neither the default nor a custom one, the agent runs without delegation [2][3].\n\nDon't use `excluded_middleware` for this. Listing `SubAgentMiddleware` there raises a `ValueError` [2][3]. Async subagents are not affected by this configuration and keep their own tools [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 2,
+     "title": "Subagents",
+     "section": "Subagents",
+     "url": "https://docs.langchain.com/oss/python/deepagents/subagents"
+    },
+    {
+     "n": 3,
+     "title": "Profiles",
+     "section": "Profiles > Harness profiles",
+     "url": "https://docs.langchain.com/oss/python/deepagents/profiles"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22652.738933000022,
+   "llm_calls": 4,
+   "input_tokens": 17593,
+   "output_tokens": 1310,
+   "cost_usd": 0.003688,
+   "client_overhead_ms": 8971.7,
+   "latency_ms_excl_client": 13681.038933000022,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim in the answer (disable the general-purpose subagent via the harness profile, pass no sync subagents, middleware attached only when a sync subagent exists, excluded_middleware raises ValueError, async subagents unaffected) is supported by the context, and it matches the reference on all key facts."
+  },
+  {
+   "id": "q009",
+   "type": "factual",
+   "question": "If I leave the url field out of an async subagent spec, how does the supervisor communicate with that subagent?",
+   "route": "docs",
+   "answer": "If you omit the `url` field, the LangGraph SDK uses ASGI transport. SDK calls are routed through in-process function calls instead of HTTP [3][1]. For LangGraph-based deployments, both graphs must be registered in the same `langgraph.json` [3]. The subagent still runs as a separate thread with its own state [3].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Async subagents",
+     "section": "Async subagents > Configure async subagents",
+     "url": "https://docs.langchain.com/oss/python/deepagents/async-subagents"
+    },
+    {
+     "n": 3,
+     "title": "Async subagents",
+     "section": "Async subagents > Choose a transport",
+     "url": "https://docs.langchain.com/oss/python/deepagents/async-subagents"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 19526.62025799998,
+   "llm_calls": 4,
+   "input_tokens": 16462,
+   "output_tokens": 857,
+   "cost_usd": 0.003236,
+   "client_overhead_ms": 8373.2,
+   "latency_ms_excl_client": 11153.42025799998,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer's claims (ASGI transport, in-process calls instead of HTTP, same langgraph.json, separate thread with its own state) all appear in the context and match the reference. It omits only the latency/auth and recommended-default points, which aren't key facts."
+  },
+  {
+   "id": "q010",
+   "type": "factual",
+   "question": "Did the default output-token cap of the Anthropic chat integration change with LangChain v1, and how do I get the old behavior back?",
+   "route": "docs",
+   "answer": "Yes. In LangChain v1, the `max_tokens` default in `langchain-anthropic` changed. It now depends on the chosen model and is no longer the previous fixed default of `1024` [1].\n\nTo get the old behavior, explicitly set `max_tokens=1024` [1]:\n\n```python\nmodel = init_chat_model(\n    \"claude-sonnet-4-6\",\n    max_tokens=1024,\n)\n```\n\nThe example is adapted from the model configuration pattern in [2], which passes `max_tokens` to `init_chat_model`. The sources don't list the exact per-model default values.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "LangChain v1 migration guide",
+     "section": "LangChain v1 migration guide > Breaking changes",
+     "url": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+    },
+    {
+     "n": 2,
+     "title": "Quickstart",
+     "section": "Quickstart > Build a real-world agent",
+     "url": "https://docs.langchain.com/oss/python/langchain/quickstart"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 23040.759012000082,
+   "llm_calls": 4,
+   "input_tokens": 15644,
+   "output_tokens": 1450,
+   "cost_usd": 0.003369,
+   "client_overhead_ms": 9176.6,
+   "latency_ms_excl_client": 13864.159012000082,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer matches the migration guide and the reference: the default now varies by model instead of 1024, and you set max_tokens=1024 to get the old behavior. Its code example is consistent with the context."
+  },
+  {
+   "id": "q011",
+   "type": "factual",
+   "question": "When a new major version of LangChain/LangGraph is released, what support does the previous major version still get, and for how long?",
+   "route": "docs",
+   "answer": "When a new major version is released, the previous major version moves to MAINTENANCE status. It receives security updates and critical bug fixes but no new features [1][2].\n\n- **General policy:** The previous major version gets this support for 12 months after the next major release [2].\n- **LangGraph 1.0 (LTS):** It stays ACTIVE until 2.0 is released, then enters MAINTENANCE for at least 1 year [1].\n- **LangChain 1.0 (LTS):** The same pattern applies: ACTIVE until 2.0, then MAINTENANCE for at least 1 year [2].\n\nOlder versions receive community support only [2]. The sources do not say what support looks like after the MAINTENANCE period ends.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Release policy",
+     "section": "Release policy > Migration support",
+     "url": "https://docs.langchain.com/oss/python/release-policy"
+    },
+    {
+     "n": 2,
+     "title": "Versioning",
+     "section": "Versioning > Release cycles",
+     "url": "https://docs.langchain.com/oss/python/versioning"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 21223.301548999985,
+   "llm_calls": 4,
+   "input_tokens": 14309,
+   "output_tokens": 1819,
+   "cost_usd": 0.003286,
+   "client_overhead_ms": 8183.1,
+   "latency_ms_excl_client": 13040.201548999985,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim (MAINTENANCE status, security and critical fixes, 12 months after the next major release, community-only support for older versions, LTS details) is supported by the context, and the answer matches the reference."
+  },
+  {
+   "id": "q012",
+   "type": "factual",
+   "question": "My node invokes the same subgraph twice and fails because that subgraph was compiled with checkpointer=True. I need interrupts inside it but not persistence across calls. What should I do?",
+   "route": "docs",
+   "answer": "Compile the subgraph without the `checkpointer` argument, or with `checkpointer=None`, which is the per-invocation default:\n\n```python\nsubgraph = subgraph_builder.compile()\n```\n\nThis mode lets each call start fresh while still supporting `interrupt()` [1][3]. Each invocation gets a unique namespace, so repeated calls from the same node work [1]. With `checkpointer=True`, repeated calls to the same subgraph write to the same checkpoint namespace and conflict [2].\n\nFor interrupts to work, the parent graph must be compiled with a checkpointer [3].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "MULTIPLE_SUBGRAPHS",
+     "section": "MULTIPLE_SUBGRAPHS",
+     "url": "https://docs.langchain.com/oss/python/langgraph/errors/MULTIPLE_SUBGRAPHS"
+    },
+    {
+     "n": 2,
+     "title": "Subgraphs",
+     "section": "Subgraphs > Subgraph persistence > Stateless",
+     "url": "https://docs.langchain.com/oss/python/langgraph/use-subgraphs"
+    },
+    {
+     "n": 3,
+     "title": "Subgraphs",
+     "section": "Subgraphs > Subgraph persistence",
+     "url": "https://docs.langchain.com/oss/python/langgraph/use-subgraphs"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22491.02842299999,
+   "llm_calls": 4,
+   "input_tokens": 14026,
+   "output_tokens": 1261,
+   "cost_usd": 0.002951,
+   "client_overhead_ms": 8179.2,
+   "latency_ms_excl_client": 14311.828422999988,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer recommends compiling without a checkpointer (the default inherited mode), which matches the reference. Each claim it makes is supported by the context: fresh starts, interrupts, unique namespaces, the namespace conflict with True, and the parent checkpointer requirement."
+  },
+  {
+   "id": "q013",
+   "type": "factual",
+   "question": "Is there a property on LangChain/LangGraph exceptions that tells me which documented error code they correspond to?",
+   "route": "docs",
+   "answer": "Yes. Errors that have a documented code carry an `lc_error_code` property, and its value is one of the codes in the error table [1]. For example, the `INVALID_CONCURRENT_GRAPH_UPDATE` error occurs when multiple nodes update the same state key in one step without a reducer [2].\n\nThe sources don't show how to read this property in code, so I can't provide a snippet for that.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Errors",
+     "section": "Errors",
+     "url": "https://docs.langchain.com/oss/python/common-errors"
+    },
+    {
+     "n": 2,
+     "title": "INVALID_CONCURRENT_GRAPH_UPDATE",
+     "section": "INVALID_CONCURRENT_GRAPH_UPDATE",
+     "url": "https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 19897.50492099995,
+   "llm_calls": 4,
+   "input_tokens": 12361,
+   "output_tokens": 1330,
+   "cost_usd": 0.002652,
+   "client_overhead_ms": 8661.8,
+   "latency_ms_excl_client": 11235.70492099995,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer correctly says errors carry an `lc_error_code` property matching a documented code, which the context supports, and it accurately describes the INVALID_CONCURRENT_GRAPH_UPDATE example and admits the context doesn't show how to read the property."
+  },
+  {
+   "id": "q014",
+   "type": "factual",
+   "question": "How is episodic memory usually implemented for agents in practice?",
+   "route": "docs",
+   "answer": "Episodic memory is usually implemented through few-shot example prompting, where agents learn from past sequences to perform tasks correctly [2]. Because LLMs learn well from examples, past input-output examples are added to the prompt to show the intended behavior [2]. The main challenge is selecting the most relevant examples based on user input [2].\n\nAlternatively, developers can store these examples in a LangSmith Dataset and write their own retrieval logic to pick the most relevant examples, which gives more developer control and ties the examples to an evaluation harness [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 2,
+     "title": "Memory overview",
+     "section": "Memory overview > Long-term memory > Semantic memory > Collection",
+     "url": "https://docs.langchain.com/oss/python/concepts/memory"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22508.46638500002,
+   "llm_calls": 4,
+   "input_tokens": 14702,
+   "output_tokens": 1068,
+   "cost_usd": 0.002989,
+   "client_overhead_ms": 9037.0,
+   "latency_ms_excl_client": 13471.466385000022,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer matches the context and the reference: episodic memory is usually implemented with few-shot example prompting, and a LangSmith Dataset is an alternative. The added details about developer control and the evaluation harness also come from the context."
+  },
+  {
+   "id": "q015",
+   "type": "factual",
+   "question": "I split markdown by headers and then ran RecursiveCharacterTextSplitter on the result, but chunk_overlap seems to have no effect. What am I doing wrong?",
+   "route": "docs",
+   "answer": "Based on the documentation, `chunk_overlap` only has an effect in specific cases:\n\n- Overlap appears only when a single section is longer than `chunk_size` and gets split into multiple chunks [1].\n- Overlap does not cross section boundaries, such as from `# H1` to `## H2` [1].\n- After header-based splitting, use `split_documents(docs)` rather than `split_text` so overlap is applied within each section and header metadata is kept [1].\n\nThe documented example sets `chunk_overlap = 30`, but its output chunks show no overlapping text [2].\n\nThe sources don't include your input, so I can't tell which of these cases applies to your data.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Split markdown - text splitter integration",
+     "section": "Split markdown - text splitter integration > Troubleshooting: `chunk_overlap` doesn't seem to apply",
+     "url": "https://docs.langchain.com/oss/python/integrations/splitters/markdown_header_metadata_splitter"
+    },
+    {
+     "n": 2,
+     "title": "Split markdown - text splitter integration",
+     "section": "Split markdown - text splitter integration > How to constrain chunk size:",
+     "url": "https://docs.langchain.com/oss/python/integrations/splitters/markdown_header_metadata_splitter"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 44531.04632200007,
+   "llm_calls": 6,
+   "input_tokens": 19689,
+   "output_tokens": 4191,
+   "cost_usd": 0.005433,
+   "client_overhead_ms": 11789.5,
+   "latency_ms_excl_client": 32741.546322000067,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim matches context [1] and [2] (the example output shows no overlapping text), and the answer gives the reference's key fix, split_documents instead of split_text, so it is faithful and relevant."
+  },
+  {
+   "id": "q016",
+   "type": "factual",
+   "question": "If the schema of my langchain-postgres PGVector store changes, is there a way to migrate the existing data?",
+   "route": "docs",
+   "answer": "The sources do not say how to migrate existing data when the schema changes. [1] states that there is \"no mechanism that supports easy data migration on schema changes\" and that schema changes \"will require the user to recreate the tables and re-add the documents.\" [1]",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "PGVector integration",
+     "section": "PGVector integration",
+     "url": "https://docs.langchain.com/oss/python/integrations/vectorstores/pgvector"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22084.475078000083,
+   "llm_calls": 4,
+   "input_tokens": 14216,
+   "output_tokens": 885,
+   "cost_usd": 0.002801,
+   "client_overhead_ms": 7596.9,
+   "latency_ms_excl_client": 14487.575078000084,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer correctly says there is no migration mechanism and that tables must be recreated and documents re-added, which matches the context and the reference. It omits the suggestion to use a different vector store, which is a minor point."
+  },
+  {
+   "id": "q017",
+   "type": "factual",
+   "question": "Which cross-encoder model do the docs suggest as a good multilingual default for reranking with CrossEncoderReranker?",
+   "route": "docs",
+   "answer": "The docs suggest `BAAI/bge-reranker-v2-m3` as the multilingual default, described as a \"strong default for most workloads\" [1]. It is listed at 568M parameters [1].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Cross encoder reranker integration",
+     "section": "Cross encoder reranker integration > Rerank with a cross-encoder",
+     "url": "https://docs.langchain.com/oss/python/integrations/document_transformers/cross_encoder_reranker"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 17326.92720600005,
+   "llm_calls": 4,
+   "input_tokens": 13189,
+   "output_tokens": 871,
+   "cost_usd": 0.002588,
+   "client_overhead_ms": 8549.9,
+   "latency_ms_excl_client": 8777.027206000052,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer names BAAI/bge-reranker-v2-m3, quotes \"strong default for most workloads\" and gives 568M parameters, all of which match the context table and the reference."
+  },
+  {
+   "id": "q018",
+   "type": "factual",
+   "question": "Can I time travel back to a point between two nodes inside a subgraph?",
+   "route": "docs",
+   "answer": "Yes, but only if the subgraph has its own checkpointer. By default, a subgraph inherits the parent's checkpointer and runs as a single super-step, so you can only time travel from the parent level and cannot target a point between its nodes [1].\n\nTo time travel between nodes inside a subgraph, compile the subgraph with `checkpointer=True`. This gives it its own checkpoint history with checkpoints at each step within the subgraph [1]. You can then get the subgraph's checkpoint config with `graph.get_state(config, subgraphs=True)`, and fork from it with `update_state` and `invoke(None, fork_config)` [1].\n\nViewing subgraph state also requires that LangGraph can statically discover the subgraph, meaning it is added as a node or called inside a node. It does not work when the subgraph is called inside a tool function or similar indirection [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Use time-travel",
+     "section": "Use time-travel > Subgraphs",
+     "url": "https://docs.langchain.com/oss/python/langgraph/use-time-travel"
+    },
+    {
+     "n": 2,
+     "title": "Subgraphs",
+     "section": "Subgraphs > View subgraph state",
+     "url": "https://docs.langchain.com/oss/python/langgraph/use-subgraphs"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 21104.218005000006,
+   "llm_calls": 4,
+   "input_tokens": 19678,
+   "output_tokens": 1481,
+   "cost_usd": 0.004191,
+   "client_overhead_ms": 7691.8,
+   "latency_ms_excl_client": 13412.418005000007,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim in the answer is supported by contexts [1] and [2], and it matches the reference: you can only do this with checkpointer=True, and by default the subgraph is a single super-step that can only be time-traveled from the parent level."
+  },
+  {
+   "id": "q019",
+   "type": "factual",
+   "question": "Can I pass a raw JSON Schema dict directly as response_format to create_agent and let it pick the structured-output strategy?",
+   "route": "docs",
+   "answer": "Yes, but only with an explicit wrapper. JSON Schema dictionaries are not automatically detected when passed directly to `response_format`; they must be wrapped in `ProviderStrategy` or `ToolStrategy` [1]. For example, `response_format=ProviderStrategy(contact_info_schema)` or `response_format=ToolStrategy(product_review_schema)` [2][4]. The JSON Schema dict must include top-level `title` and `description` keys when used with `ProviderStrategy` [3].\n\nAuto-selection applies only when you pass a schema type directly (such as a Pydantic model, dataclass, or TypedDict), not a raw dict. In that case, LangChain picks `ProviderStrategy` for models that support native structured output and `ToolStrategy` otherwise [1].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Structured output",
+     "section": "Structured output",
+     "url": "https://docs.langchain.com/oss/python/langchain/structured-output"
+    },
+    {
+     "n": 2,
+     "title": "Structured output",
+     "section": "Structured output > Provider strategy",
+     "url": "https://docs.langchain.com/oss/python/langchain/structured-output"
+    },
+    {
+     "n": 3,
+     "title": "Structured output",
+     "section": "Structured output > Provider strategy",
+     "url": "https://docs.langchain.com/oss/python/langchain/structured-output"
+    },
+    {
+     "n": 4,
+     "title": "Structured output",
+     "section": "Structured output > Tool calling strategy",
+     "url": "https://docs.langchain.com/oss/python/langchain/structured-output"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 18354.5350899999,
+   "llm_calls": 4,
+   "input_tokens": 18471,
+   "output_tokens": 1175,
+   "cost_usd": 0.003797,
+   "client_overhead_ms": 7689.1,
+   "latency_ms_excl_client": 10665.435089999899,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "Every claim is supported by the context. The answer opens with \"Yes\", though, while the reference says \"No\" (raw dicts can't be passed directly or auto-selected). The body does give the correct details: dicts need an explicit wrapper, and auto-selection applies only to schema types. The contradictory opening makes the answer only partly correct."
+  },
+  {
+   "id": "q020",
+   "type": "factual",
+   "question": "How do I get the Deep Agents Code CLI to auto-approve routine actions instead of prompting every time, and make that my default?",
+   "route": "docs",
+   "answer": "Use the `Auto` approval mode and make it your default by setting it in your config file. [2][3]\n\n- **Set the default:** In `~/.deepagents/config.toml`, add:\n\n```toml\n[startup]\nmode = \"auto\"\n```\n\n[3]\n\n- **Or launch once with it:** Run `dcode -y`. [2]\n- **Or switch mid-session:** Press `Shift+Tab` to cycle to Auto. [2]\n\nAuto is eligible only in interactive, unsandboxed sessions. [2] It also requires `DEEPAGENTS_CODE_EXPERIMENTAL=1`. [3] Auto is an authorization heuristic, not sandbox containment, so it does not guarantee that model-generated actions are safe. [2]",
+   "refused": false,
+   "citations": [
+    {
+     "n": 2,
+     "title": "Approval modes",
+     "section": "Approval modes",
+     "url": "https://docs.langchain.com/oss/python/deepagents/code/approval-modes"
+    },
+    {
+     "n": 3,
+     "title": "Config file",
+     "section": "Config file > Startup approval mode",
+     "url": "https://docs.langchain.com/oss/python/deepagents/code/config-file"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 19719.151320999914,
+   "llm_calls": 4,
+   "input_tokens": 17919,
+   "output_tokens": 1088,
+   "cost_usd": 0.003643,
+   "client_overhead_ms": 8381.5,
+   "latency_ms_excl_client": 11337.651320999914,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim, including the EXPERIMENTAL env requirement, traces to the context, and the answer matches the reference on `dcode -y`, Shift+Tab, `[startup] mode = \"auto\"` and the interactive/unsandboxed restriction."
+  },
+  {
+   "id": "q021",
+   "type": "factual",
+   "question": "A reviewer wants to deny a side-effecting tool call paused by the HITL middleware. Should I send a 'respond' decision or a 'reject' decision?",
+   "route": "docs",
+   "answer": "Use **reject**, not **respond**. [1][2]\n\n- **reject** denies the action and the tool is not executed. You can add a message telling the agent whether to abandon the action, ask a follow-up, or try a safer alternative. [2][5]\n- **respond** is only for \"ask user\" style tools, where the human is acting as the tool. Its message becomes a successful tool result, so using it to deny a side-effecting tool can mislead the model. [1][3]",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Human-in-the-loop",
+     "section": "Human-in-the-loop",
+     "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop"
+    },
+    {
+     "n": 2,
+     "title": "Human-in-the-Loop",
+     "section": "Human-in-the-Loop > The interrupt payload",
+     "url": "https://docs.langchain.com/oss/python/langchain/frontend/human-in-the-loop"
+    },
+    {
+     "n": 3,
+     "title": "Human-in-the-loop",
+     "section": "Human-in-the-loop > Decision types",
+     "url": "https://docs.langchain.com/oss/python/deepagents/human-in-the-loop"
+    },
+    {
+     "n": 5,
+     "title": "Human-in-the-loop",
+     "section": "Human-in-the-loop > Responding to interrupts > Decision types",
+     "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20696.922137,
+   "llm_calls": 4,
+   "input_tokens": 19351,
+   "output_tokens": 952,
+   "cost_usd": 0.003861,
+   "client_overhead_ms": 8492.2,
+   "latency_ms_excl_client": 12204.722137,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer correctly recommends reject over respond, and the context supports each claim: reject doesn't execute the tool and allows a guiding message, and respond is for ask_user-style tools where its message counts as a successful tool result."
+  },
+  {
+   "id": "q022",
+   "type": "factual",
+   "question": "My deep agent runs code in a sandbox and needs to call an authenticated API. Is it fine to inject the API key into the sandbox as an environment variable?",
+   "route": "docs",
+   "answer": "No, don't inject the API key into the sandbox as an environment variable. The documentation says sandboxes are isolated containers, and host environment variables aren't available inside them by default [2]. Passing secrets through environment variables or file uploads is something to avoid, because agents can read any accessible environment variable inside the sandbox, including credentials [2]. Secrets injected this way can be read and exfiltrated by a context-injected agent, even if they are short-lived or scoped [1].\n\nThe recommended approaches are:\n\n- **Keep the call outside the sandbox.** Define a tool that runs in your host environment, handles authentication there, and is called by name from the agent, so the agent never sees the credential [1].\n- **Use the auth proxy.** The sandbox auth proxy intercepts outbound requests from the sandbox and adds authentication headers based on the destination host, so the key never appears in sandbox code, environment variables, or logs [2]. Store the key as a LangSmith workspace secret and reference it in the proxy config [2].\n\nFor API keys used only by the agent server itself, not sandbox code, workspace secrets are available as environment variables at runtime [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Sandboxes",
+     "section": "Sandboxes > Security considerations",
+     "url": "https://docs.langchain.com/oss/python/deepagents/sandboxes"
+    },
+    {
+     "n": 2,
+     "title": "Going to production",
+     "section": "Going to production > Execution environment > Sandboxes > File transfers",
+     "url": "https://docs.langchain.com/oss/python/deepagents/going-to-production"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20506.966429000044,
+   "llm_calls": 4,
+   "input_tokens": 15085,
+   "output_tokens": 1326,
+   "cost_usd": 0.003195,
+   "client_overhead_ms": 7614.9,
+   "latency_ms_excl_client": 12892.066429000044,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim in the answer is supported by the retrieved context, and it agrees with the reference: don't inject secrets, use host-side tools (recommended), or use an auth proxy."
+  },
+  {
+   "id": "q023",
+   "type": "multi_hop",
+   "question": "I keep hitting MODEL_RATE_LIMIT. What does the error guide recommend, and how do I actually throttle requests from a Python chat model?",
+   "route": "docs",
+   "answer": "**What the error guide recommends:** Implement rate limiting to regulate request frequency, use model response caching for repetitive queries, distribute requests across multiple providers if your architecture allows, or ask your provider to raise your limits [2]. The guide notes that MODEL_RATE_LIMIT is currently only used in `langchainjs`, so Python may surface the error differently [2]. Python integrations raise `ModelRateLimitError`, which is retryable [3].\n\n**Throttling a Python chat model:** Create an `InMemoryRateLimiter` and pass it to `init_chat_model`:\n\n```python\nfrom langchain.rate_limiters import InMemoryRateLimiter\nfrom langchain.chat_models import init_chat_model\n\nrate_limiter = InMemoryRateLimiter(\n    requests_per_second=0.1,  # 1 request every 10s\n    check_every_n_seconds=0.1,  # Check every 100ms whether allowed to make a request\n    max_bucket_size=10,  # Controls the maximum burst size.\n)\n\nmodel = init_chat_model(\n    model=\"openai:gpt-6.1-sol\",\n    rate_limiter=rate_limiter,\n)\n```\n[3]\n\nThe limiter is thread safe and can be shared across threads in the same process [3]. It limits only the number of requests per unit time, so it won't help if you also need to limit by request size [3].\n\n**Retries:** Chat models retry rate-limit (429) errors with exponential backoff, and you can raise `max_retries` (for example, to 10\u201315 for unreliable networks) [4].\n\n**Call caps:** To stop a looping agent from making excessive calls, you can add `ModelCallLimitMiddleware` and `ToolCallLimitMiddleware` with `run_limit` or `thread_limit` [1].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Fault tolerance",
+     "section": "Fault tolerance > Rate limiting",
+     "url": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance"
+    },
+    {
+     "n": 2,
+     "title": "MODEL_RATE_LIMIT",
+     "section": "MODEL_RATE_LIMIT",
+     "url": "https://docs.langchain.com/oss/python/langchain/errors/MODEL_RATE_LIMIT"
+    },
+    {
+     "n": 3,
+     "title": "Models",
+     "section": "Models > Advanced topics > Model exceptions",
+     "url": "https://docs.langchain.com/oss/python/langchain/models"
+    },
+    {
+     "n": 4,
+     "title": "Models",
+     "section": "Models > Parameters",
+     "url": "https://docs.langchain.com/oss/python/langchain/models"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 25969.47095500002,
+   "llm_calls": 4,
+   "input_tokens": 17642,
+   "output_tokens": 2382,
+   "cost_usd": 0.004234,
+   "client_overhead_ms": 7291.9,
+   "latency_ms_excl_client": 18677.570955000017,
+   "faithfulness": 0.5,
+   "relevance": 1.0,
+   "judge_rationale": "The answer matches the reference on the four recommendations and on the InMemoryRateLimiter setup, including the limit that it only counts requests per unit time. Its claim that \"Python may surface the error differently\" is an inference the context doesn't state, though the other claims are supported."
+  },
+  {
+   "id": "q024",
+   "type": "multi_hop",
+   "question": "With default settings, will ModelRetryMiddleware retry a call that failed because my API key is invalid, and what does the agent do when the model call ultimately fails?",
+   "route": "docs",
+   "answer": "The sources don't confirm whether an invalid API key will be retried by default. With `langchain>=1.3.16`, the default retries retryable model errors and any unclassified exceptions, and it no longer retries model errors marked non-retryable [1][2]. Major integration packages raise `ModelAuthenticationError`, which carries an `is_retryable` flag that the retry middleware respects by default [3]. The sources don't state the flag's value for `ModelAuthenticationError`, so I can't say whether it will be retried.\n\nIf retries are exhausted, the default behavior is `'continue'`: the middleware returns an `AIMessage` with error details, so the agent can potentially handle the failure gracefully [1]. Setting the failure behavior to `'error'` re-raises the exception and stops agent execution [1].\n\nThe sources also disagree on the default retry count. One says there are 3 total attempts by default [1], while another's default example describes 2 retries [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Prebuilt middleware",
+     "section": "Prebuilt middleware > Provider-agnostic middleware > Model retry",
+     "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+    },
+    {
+     "n": 2,
+     "title": "Prebuilt middleware",
+     "section": "Prebuilt middleware > Provider-agnostic middleware > Model retry",
+     "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+    },
+    {
+     "n": 3,
+     "title": "Fault tolerance",
+     "section": "Fault tolerance > Retries",
+     "url": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 23192.174539000007,
+   "llm_calls": 4,
+   "input_tokens": 17367,
+   "output_tokens": 2686,
+   "cost_usd": 0.004331,
+   "client_overhead_ms": 6867.4,
+   "latency_ms_excl_client": 16324.774539000007,
+   "faithfulness": 0.5,
+   "relevance": 0.5,
+   "judge_rationale": "The answer's claims about retry behavior and on_failure='continue' match the context, but it wrongly says the sources disagree on retry count (3 total attempts is consistent with 2 retries). It also fails to conclude that an invalid key is not retried, though it gets the default on_failure='continue' behavior right."
+  },
+  {
+   "id": "q025",
+   "type": "multi_hop",
+   "question": "If I create a deep agent without specifying a backend, will a file it writes in one conversation thread be visible in a different thread?",
+   "route": "docs",
+   "answer": "No. Files written by a deep agent using the default backend are thread-scoped: they are stored in `langgraph` state, persist across turns within a thread via your checkpointer, and are not shared across threads [4][1]. The `StateBackend` is the default when no backend is specified [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Backends",
+     "section": "Backends > Built-in backends",
+     "url": "https://docs.langchain.com/oss/python/deepagents/backends"
+    },
+    {
+     "n": 2,
+     "title": "Backends",
+     "section": "Backends > Specify a backend",
+     "url": "https://docs.langchain.com/oss/python/deepagents/backends"
+    },
+    {
+     "n": 4,
+     "title": "Backends",
+     "section": "Backends > Quickstart",
+     "url": "https://docs.langchain.com/oss/python/deepagents/backends"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 16548.90483700001,
+   "llm_calls": 4,
+   "input_tokens": 24225,
+   "output_tokens": 789,
+   "cost_usd": 0.004754,
+   "client_overhead_ms": 7724.3,
+   "latency_ms_excl_client": 8824.60483700001,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer says no, and that matches the reference. The default StateBackend is thread-scoped, stored in langgraph state, persists across turns via checkpointer and isn't shared across threads. The context supports all of this, though it omits the StoreBackend recommendation."
+  },
+  {
+   "id": "q026",
+   "type": "multi_hop",
+   "question": "I'm moving off create_react_agent. My code passed `prompt=` and used `HumanInterruptConfig`. What are the replacements?",
+   "route": "docs",
+   "answer": "**`prompt=` \u2192 `system_prompt=`**: The `prompt` parameter has been renamed to `system_prompt`. [1]\n```python\nagent = create_agent(model, tools, system_prompt=\"You are a helpful assistant.\")\n```\n[5]\n\n**`HumanInterruptConfig` \u2192 `InterruptOnConfig`**: Use `langchain.agents.middleware.human_in_the_loop.InterruptOnConfig`. [5] The related `ActionRequest` type is also replaced by `InterruptOnConfig`. [5] The `HumanInterrupt` type is replaced by `HITLRequest` from the same module. [5]\n\nAlso, the migration guide says to use `HumanInTheLoopMiddleware(interrupt_on={...})` from `langchain.agents.middleware` for human-in-the-loop tool approval. [4] The sources do not show a full example of using `InterruptOnConfig` with that middleware.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "LangChain v1 migration guide",
+     "section": "LangChain v1 migration guide > Migrate to `create_agent`",
+     "url": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+    },
+    {
+     "n": 4,
+     "title": "LangChain v1 migration guide",
+     "section": "LangChain v1 migration guide",
+     "url": "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+    },
+    {
+     "n": 5,
+     "title": "LangGraph v1 migration guide",
+     "section": "LangGraph v1 migration guide > Summary of changes",
+     "url": "https://docs.langchain.com/oss/python/migrate/langgraph-v1"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20130.094348999934,
+   "llm_calls": 4,
+   "input_tokens": 22276,
+   "output_tokens": 1195,
+   "cost_usd": 0.004568,
+   "client_overhead_ms": 7782.7,
+   "latency_ms_excl_client": 12347.394348999933,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim is supported by the context ([1], [4], [5]): the rename to `system_prompt`, `HumanInterruptConfig` replaced by `InterruptOnConfig`, `ActionRequest` and `HumanInterrupt` replacements, and the HITL middleware. The answer matches the reference on both key facts. The answer omits the `create_agent` import path, but its example uses it."
+  },
+  {
+   "id": "q027",
+   "type": "multi_hop",
+   "question": "Two nodes run in parallel and both write the same state key, and LangGraph raises an error. How do I fix it, and could I instead have both nodes return Overwrite for that key?",
+   "route": "docs",
+   "answer": "To fix the error, define a reducer on the shared key so the parallel updates are combined instead of competing to overwrite the same value [1]. For example, `Annotated[list, operator.add]` makes the key append-only [1]. Updates from a parallel superstep may not be ordered consistently, so if you need a fixed order, write each output to a separate field along with a value to order them by [2].\n\nThe sources say `Overwrite` bypasses a merging reducer to replace a value, including clearing it [3]. They do not say whether having both parallel nodes return `Overwrite` for the same key avoids the concurrent-update error, so I can't confirm that approach.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "INVALID_CONCURRENT_GRAPH_UPDATE",
+     "section": "INVALID_CONCURRENT_GRAPH_UPDATE",
+     "url": "https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE"
+    },
+    {
+     "n": 2,
+     "title": "Build sequences, branches, and loops",
+     "section": "Build sequences, branches, and loops > Create branches",
+     "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow"
+    },
+    {
+     "n": 3,
+     "title": "Graph API overview",
+     "section": "Graph API overview > State",
+     "url": "https://docs.langchain.com/oss/python/langgraph/graph-api"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22798.984951999955,
+   "llm_calls": 4,
+   "input_tokens": 17200,
+   "output_tokens": 1933,
+   "cost_usd": 0.003921,
+   "client_overhead_ms": 7378.2,
+   "latency_ms_excl_client": 15420.784951999955,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "The answer's claims are all supported by the context, and it correctly recommends a reducer such as operator.add. It doesn't answer the Overwrite part, where the reference says only one node may use Overwrite per key in a super-step or InvalidUpdateError is raised."
+  },
+  {
+   "id": "q028",
+   "type": "multi_hop",
+   "question": "What's the default recursion limit for a plain LangGraph StateGraph compared with an agent built with create_agent?",
+   "route": "docs",
+   "answer": "A plain LangGraph `StateGraph` defaults to 10,007 super-steps starting in version 1.1.4. From 1.0.6 through 1.1.3, the default was 10,000 steps [3]. You can override it with the `LANGGRAPH_DEFAULT_RECURSION_LIMIT` environment variable or by passing `recursion_limit` as a top-level config key [3].\n\nThe sources do not cover the default recursion limit for an agent built with `create_agent`, so I can't compare the two.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 3,
+     "title": "Graph API overview",
+     "section": "Graph API overview > Graph migrations",
+     "url": "https://docs.langchain.com/oss/python/langgraph/graph-api"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20765.20369000002,
+   "llm_calls": 4,
+   "input_tokens": 16661,
+   "output_tokens": 1119,
+   "cost_usd": 0.003407,
+   "client_overhead_ms": 7934.9,
+   "latency_ms_excl_client": 12830.30369000002,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "The LangGraph defaults and overrides match context [3] and the reference, so the answer is faithful, but it says nothing about create_agent's 9,999 limit, so it answers only half of the comparison."
+  },
+  {
+   "id": "q029",
+   "type": "multi_hop",
+   "question": "I got MISSING_CHECKPOINTER, so I passed InMemorySaver to compile(). Now conversations vanish whenever my server restarts. What should I use instead?",
+   "route": "docs",
+   "answer": "Use a persistent checkpointer instead of `InMemorySaver`. `InMemorySaver` and `MemorySaver` keep checkpoints in RAM, so they are lost when the process restarts [1]. For production, use `PostgresSaver`, or `AsyncPostgresSaver` for async runs [1][2]. For local development, `SqliteSaver` stores checkpoints in a local file [1][2]. Both are installed separately from LangGraph [2].\n\nFor PostgreSQL, the sources show this setup [1]:\n\n```python\nfrom langgraph.checkpoint.postgres import PostgresSaver\n\ncheckpointer = PostgresSaver.from_conn_string(\"postgresql://...\")\ncheckpointer.setup()  # Creates tables with indexes\n```\n\nPass the checkpointer to `compile()` as you did before [3]. Keep `thread_id` values under 255 characters, because PostgresSaver stores them in a limited-length column [1].\n\nThe sources do not explain the MISSING_CHECKPOINTER error, so I can't confirm its cause or whether it is resolved by this change. They also don't include a code example for `SqliteSaver`.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Persistence",
+     "section": "Persistence > Troubleshooting common issues",
+     "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+    },
+    {
+     "n": 2,
+     "title": "Checkpointers",
+     "section": "Checkpointers > Optimize checkpoint storage",
+     "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers"
+    },
+    {
+     "n": 3,
+     "title": "Persistence",
+     "section": "Persistence",
+     "url": "https://docs.langchain.com/oss/python/langgraph/persistence"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 21971.421521000026,
+   "llm_calls": 4,
+   "input_tokens": 17336,
+   "output_tokens": 2075,
+   "cost_usd": 0.00402,
+   "client_overhead_ms": 7704.2,
+   "latency_ms_excl_client": 14267.221521000025,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim in the answer is supported by the context (RAM loss, PostgresSaver and SqliteSaver, the setup snippet, the thread_id limit, and the passing of the checkpointer to compile()), and it correctly recommends PostgresSaver for production and SqliteSaver for local development, as the reference does, while honestly noting the context doesn't explain MISSING_CHECKPOINTER."
+  },
+  {
+   "id": "q030",
+   "type": "multi_hop",
+   "question": "My node calls an external API to create a record and then calls interrupt(). After resuming I end up with duplicate records. Why, and how should I restructure the node?",
+   "route": "docs",
+   "answer": "**Why it happens:** When execution resumes, LangGraph restarts the whole node from the beginning, not from the line where `interrupt()` was called [1][4]. Any API call made before `interrupt()` runs again on each resume, which can create duplicate records [4].\n\n**How to restructure the node:**\n\n- **Move the create call after `interrupt()`.** Pause first, then perform the write only once approval is received [4].\n- **Or split it into separate nodes.** Keep the interrupt in one node and put the API call in a following node [4][2].\n- **Or make the pre-interrupt call idempotent.** For example, use an upsert instead of a create [4].\n\nAvoid creating new records before `interrupt()` without checking whether they already exist [4]. Also note that if a node fails after the write but before it completes, a retry can still repeat the write, so use idempotent operations or deduplicate in the external system [4].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Interrupts",
+     "section": "Interrupts",
+     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    },
+    {
+     "n": 2,
+     "title": "Thinking in the Graph API",
+     "section": "Thinking in the Graph API > Step 5: Wire it together",
+     "url": "https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api"
+    },
+    {
+     "n": 4,
+     "title": "Interrupts",
+     "section": "Interrupts > Rules of interrupts > Side effects called before `interrupt` must be idempotent",
+     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 33664.92704799998,
+   "llm_calls": 6,
+   "input_tokens": 35098,
+   "output_tokens": 2867,
+   "cost_usd": 0.007853,
+   "client_overhead_ms": 11812.2,
+   "latency_ms_excl_client": 21852.727047999982,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer explains that the node restarts from the beginning on resume, so the pre-interrupt API call re-runs. It gives the same three fixes as the reference (idempotent calls, move after interrupt, separate node), and every claim is supported by the context."
+  },
+  {
+   "id": "q031",
+   "type": "multi_hop",
+   "question": "I want my agent to remember facts about each user and later look them up by meaning rather than exact match. What type of memory is that, and how do I configure a LangGraph store to support it?",
+   "route": "docs",
+   "answer": "Remembering facts about each user is **semantic memory**. Semantic memory involves retaining specific facts and concepts, and for AI agents it is often used to personalize applications by remembering facts from past interactions [2]. Looking them up by meaning rather than exact match is **semantic search**, a method for retrieving information based on meaning rather than exact matches [2].\n\nTo support this, create a store with an embedding index, then pass the store when compiling the graph [1]:\n\n```python\nfrom langchain.embeddings import init_embeddings\nfrom langgraph.store.memory import InMemoryStore\n\nembeddings = init_embeddings(\"openai:text-embedding-3-small\")\nstore = InMemoryStore(\n    index={\n        \"embed\": embeddings,\n        \"dims\": 1536,\n    }\n)\n\nstore.put((\"user_123\", \"memories\"), \"1\", {\"text\": \"I love pizza\"})\nitems = store.search((\"user_123\", \"memories\"), query=\"I'm hungry\", limit=1)\n```\n\nEach user's memories can live under their own namespace, such as one that includes the user ID [3]. Graph code can then search with `runtime.store.asearch(...)` and a query [1].\n\nThe sources do not cover how to use a PostgreSQL store with semantic search, or which other backends support it.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Memory",
+     "section": "Memory > Add long-term memory > Use semantic search",
+     "url": "https://docs.langchain.com/oss/python/langgraph/add-memory"
+    },
+    {
+     "n": 2,
+     "title": "Memory overview",
+     "section": "Memory overview > Long-term memory",
+     "url": "https://docs.langchain.com/oss/python/concepts/memory"
+    },
+    {
+     "n": 3,
+     "title": "Long-term memory",
+     "section": "Long-term memory",
+     "url": "https://docs.langchain.com/oss/python/langchain/long-term-memory"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22157.7088869999,
+   "llm_calls": 4,
+   "input_tokens": 18148,
+   "output_tokens": 1782,
+   "cost_usd": 0.004035,
+   "client_overhead_ms": 7862.4,
+   "latency_ms_excl_client": 14295.3088869999,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer correctly names semantic memory and distinguishes it from semantic search. Its index config (embed, dims 1536) and store.search call match the reference. Every claim is supported by the context."
+  },
+  {
+   "id": "q032",
+   "type": "multi_hop",
+   "question": "If I fork a thread by calling update_state on an old checkpoint, does that wipe the later history, and are the values I pass merged through reducers or written as-is?",
+   "route": "docs",
+   "answer": "Forking does not wipe later history. `update_state` creates a new branch from the specified checkpoint, and the original execution history remains intact [1].\n\nValues passed to `update_state` are not written as-is. They are applied using the specified node's writers, including reducers [1]. Channels with reducers accumulate values rather than overwrite them [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Use time-travel",
+     "section": "Use time-travel > Fork",
+     "url": "https://docs.langchain.com/oss/python/langgraph/use-time-travel"
+    },
+    {
+     "n": 2,
+     "title": "Checkpointers",
+     "section": "Checkpointers > Get and update state > Get state history > Find a specific checkpoint",
+     "url": "https://docs.langchain.com/oss/python/langgraph/checkpointers"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20915.003189999992,
+   "llm_calls": 4,
+   "input_tokens": 14575,
+   "output_tokens": 1041,
+   "cost_usd": 0.00295,
+   "client_overhead_ms": 7605.7,
+   "latency_ms_excl_client": 13309.303189999991,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Both claims are supported by the context (original history stays intact, and values go through reducers, so reducer channels accumulate), and they match the reference. The answer doesn't mention as_node, but that wasn't part of the question."
+  },
+  {
+   "id": "q033",
+   "type": "multi_hop",
+   "question": "I want to use Postgres both for my PGVector vector store and for my agent's conversation checkpoints. What packages do I install, and what driver do they rely on?",
+   "route": "docs",
+   "answer": "**Packages to install:**\n- `langchain-postgres` for the PGVector vector store [1]\n- `langgraph-checkpoint-postgres`, `langgraph`, and `\"psycopg[binary,pool]\"` for the checkpointer [4]\n\n**Driver:** Use psycopg3 for both. `langchain-postgres` works only with psycopg3, so its connection string should use `postgresql+psycopg://` [1]. The checkpointer install command includes `psycopg[binary,pool]` [4], and its example uses a plain `postgresql://` URI [4].\n\n**Notes:**\n- Call `checkpointer.setup()` the first time you use the Postgres checkpointer [4].\n- The newer `PGVectorStore` API supports both `asyncpg` and psycopg3 [3]. Its examples use `postgresql+asyncpg://` [2], so use `postgresql+psycopg://` if you want to match the checkpointer's driver.\n- The sources don't say whether the two components must share one database or connection pool.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "PGVector integration",
+     "section": "PGVector integration",
+     "url": "https://docs.langchain.com/oss/python/integrations/vectorstores/pgvector"
+    },
+    {
+     "n": 2,
+     "title": "PGVectorStore integration",
+     "section": "PGVectorStore integration",
+     "url": "https://docs.langchain.com/oss/python/integrations/vectorstores/pgvectorstore"
+    },
+    {
+     "n": 3,
+     "title": "PGVectorStore integration",
+     "section": "PGVectorStore integration > Initialization",
+     "url": "https://docs.langchain.com/oss/python/integrations/vectorstores/pgvectorstore"
+    },
+    {
+     "n": 4,
+     "title": "Memory",
+     "section": "Memory > Add short-term memory > Use in production",
+     "url": "https://docs.langchain.com/oss/python/langgraph/add-memory"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 28156.53353099992,
+   "llm_calls": 4,
+   "input_tokens": 22599,
+   "output_tokens": 2796,
+   "cost_usd": 0.005433,
+   "client_overhead_ms": 8714.8,
+   "latency_ms_excl_client": 19441.73353099992,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "The answer's claims all trace to the context: langchain-postgres works only with psycopg3 using postgresql+psycopg://, the checkpointer install line includes langgraph-checkpoint-postgres and \"psycopg[binary,pool]\", and checkpointer.setup() is needed on first use. It also matches the reference on packages and driver."
+  },
+  {
+   "id": "q034",
+   "type": "multi_hop",
+   "question": "Do custom subagents in a deep agent automatically get the main agent's skills and its filesystem permission rules?",
+   "route": "docs",
+   "answer": "No, custom subagents do not automatically get the main agent's skills. Each custom subagent needs a `skills` parameter in its own definition with its skill source paths [1]. Skill state is fully isolated between the main agent and subagents [1].\n\nThe sources do not say that custom subagents inherit the main agent's filesystem permission rules. They do say that the general-purpose subagent inherits the same filesystem restriction when you pass your own `FilesystemMiddleware` instance, but declarative subagents don't inherit it and need their own `FilesystemMiddleware(tools=...)` in their `middleware` field [2].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Skills",
+     "section": "Skills > Skills for subagents",
+     "url": "https://docs.langchain.com/oss/python/deepagents/skills"
+    },
+    {
+     "n": 2,
+     "title": "Deep Agents overview",
+     "section": "Deep Agents overview > Execution environment > Virtual filesystem access",
+     "url": "https://docs.langchain.com/oss/python/deepagents/overview"
+    }
+   ],
+   "citation_hit": false,
+   "latency_ms": 19728.51194400005,
+   "llm_calls": 4,
+   "input_tokens": 12932,
+   "output_tokens": 1042,
+   "cost_usd": 0.002622,
+   "client_overhead_ms": 7544.9,
+   "latency_ms_excl_client": 12183.61194400005,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "The answer's claims are all supported by the context: custom subagents don't inherit skills, and the answer says the sources don't state that permissions are inherited. It only half-answers the question, because the reference says subagents inherit permissions by default, and the answer omits that and omits that only the general-purpose subagent inherits skills."
+  },
+  {
+   "id": "q035",
+   "type": "unanswerable",
+   "question": "What's the default table name and TTL attribute used by LangGraph's DynamoDB checkpointer?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 17806.41132000005,
+   "llm_calls": 4,
+   "input_tokens": 16911,
+   "output_tokens": 429,
+   "cost_usd": 0.003116,
+   "client_overhead_ms": 8634.0,
+   "latency_ms_excl_client": 9172.41132000005
+  },
+  {
+   "id": "q036",
+   "type": "unanswerable",
+   "question": "Which config option sets the Kafka topic that LangGraph publishes stream events to?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 20524.448459999916,
+   "llm_calls": 4,
+   "input_tokens": 16918,
+   "output_tokens": 603,
+   "cost_usd": 0.003105,
+   "client_overhead_ms": 9417.6,
+   "latency_ms_excl_client": 11106.848459999916
+  },
+  {
+   "id": "q037",
+   "type": "unanswerable",
+   "question": "How do I configure LangGraph to distribute a super-step's node tasks across a Ray cluster?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 24140.069283000004,
+   "llm_calls": 5,
+   "input_tokens": 18862,
+   "output_tokens": 866,
+   "cost_usd": 0.003625,
+   "client_overhead_ms": 10045.1,
+   "latency_ms_excl_client": 14094.969283000004
+  },
+  {
+   "id": "q038",
+   "type": "unanswerable",
+   "question": "What is the official Apache Airflow operator for triggering a LangGraph run from a DAG, and which connection ID does it use?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 20313.688293000043,
+   "llm_calls": 4,
+   "input_tokens": 14260,
+   "output_tokens": 485,
+   "cost_usd": 0.002514,
+   "client_overhead_ms": 7567.0,
+   "latency_ms_excl_client": 12746.688293000043
+  },
+  {
+   "id": "q039",
+   "type": "unanswerable",
+   "question": "What monthly uptime percentage does LangChain guarantee in its SLA for hosted Agent Server deployments?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 19731.39701299999,
+   "llm_calls": 4,
+   "input_tokens": 16154,
+   "output_tokens": 469,
+   "cost_usd": 0.002885,
+   "client_overhead_ms": 8434.7,
+   "latency_ms_excl_client": 11296.69701299999
+  },
+  {
+   "id": "q040",
+   "type": "unanswerable",
+   "question": "What connection string format does LangGraph's SQL Server (MSSQL) checkpointer expect?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 18997.348084999998,
+   "llm_calls": 4,
+   "input_tokens": 17497,
+   "output_tokens": 1083,
+   "cost_usd": 0.00346,
+   "client_overhead_ms": 7296.2,
+   "latency_ms_excl_client": 11701.148084999997
+  },
+  {
+   "id": "q041",
+   "type": "unanswerable",
+   "question": "What parameter do I pass to the Amazon Neptune Analytics vector store integration to identify my graph?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 19002.55928299998,
+   "llm_calls": 4,
+   "input_tokens": 17014,
+   "output_tokens": 520,
+   "cost_usd": 0.003082,
+   "client_overhead_ms": 8271.5,
+   "latency_ms_excl_client": 10731.05928299998
+  },
+  {
+   "id": "q042",
+   "type": "unanswerable",
+   "question": "What replication factor does the ScyllaDB long-term memory store use by default when it creates its keyspace?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 16921.057418000033,
+   "llm_calls": 4,
+   "input_tokens": 14259,
+   "output_tokens": 515,
+   "cost_usd": 0.002529,
+   "client_overhead_ms": 8473.7,
+   "latency_ms_excl_client": 8447.357418000032
+  },
+  {
+   "id": "q043",
+   "type": "unanswerable",
+   "question": "What's the GraphQL query for listing all threads belonging to an assistant on the Agent Server?",
+   "route": "docs",
+   "answer": "I don't know based on the documentation I have.",
+   "refused": true,
+   "citations": [],
+   "citation_hit": false,
+   "latency_ms": 19518.27522999997,
+   "llm_calls": 4,
+   "input_tokens": 14502,
+   "output_tokens": 810,
+   "cost_usd": 0.002725,
+   "client_overhead_ms": 7638.0,
+   "latency_ms_excl_client": 11880.27522999997
+  },
+  {
+   "id": "q044",
+   "type": "unanswerable",
+   "question": "When migrating an agent from Microsoft Semantic Kernel, how do Semantic Kernel plugins map onto LangChain tools?",
+   "route": "docs",
+   "answer": "The sources don't cover this. They describe how Deep Agents accepts custom tools (plain functions, LangChain `@tool` functions, or tool dicts passed to `tools=`), MCP tools, and built-in harness tools [1]. They do not mention Microsoft Semantic Kernel, its plugins or `@kernel_function`, or any migration path from it, so I can't say how Semantic Kernel plugins map onto LangChain tools.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Tools",
+     "section": "Tools",
+     "url": "https://docs.langchain.com/oss/python/deepagents/tools"
+    }
+   ],
+   "citation_hit": false,
+   "latency_ms": 17785.742270000013,
+   "llm_calls": 4,
+   "input_tokens": 12362,
+   "output_tokens": 869,
+   "cost_usd": 0.002422,
+   "client_overhead_ms": 8211.7,
+   "latency_ms_excl_client": 9574.042270000013
+  },
+  {
+   "id": "q045",
+   "type": "ambiguous",
+   "question": "How do I add memory to my agent?",
+   "route": "docs",
+   "answer": "Short-term memory (thread-level, multi-turn conversation history) is added by passing a checkpointer when you create or compile the agent, and identifying each conversation with a `thread_id` [1][5]. For example:\n\n```python\nfrom langgraph.checkpoint.memory import InMemorySaver\n\ncheckpointer = InMemorySaver()\ngraph = builder.compile(checkpointer=checkpointer)\n\ngraph.invoke(\n    {\"messages\": [{\"role\": \"user\", \"content\": \"hi! i am Bob\"}]},\n    {\"configurable\": {\"thread_id\": \"1\"}},\n)\n```\n[1]\n\nFor production, use a database-backed checkpointer such as `PostgresSaver` [5].\n\nLong-term memory (persisting across conversations and sessions) is added by creating a store and passing it to `create_agent`; tools then read and write to it through `runtime.store` [3]. Memories are stored as JSON documents organized by namespace and key [3].\n\nThe sources do not include complete code for the long-term memory setup or for tool read/write examples, so I can't show those details.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Memory",
+     "section": "Memory",
+     "url": "https://docs.langchain.com/oss/python/langgraph/add-memory"
+    },
+    {
+     "n": 3,
+     "title": "Long-term memory",
+     "section": "Long-term memory",
+     "url": "https://docs.langchain.com/oss/python/langchain/long-term-memory"
+    },
+    {
+     "n": 5,
+     "title": "Short-term memory",
+     "section": "Short-term memory > Overview",
+     "url": "https://docs.langchain.com/oss/python/langchain/short-term-memory"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20218.47673000002,
+   "llm_calls": 4,
+   "input_tokens": 17131,
+   "output_tokens": 1234,
+   "cost_usd": 0.003558,
+   "client_overhead_ms": 8896.6,
+   "latency_ms_excl_client": 11321.87673000002,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim is supported by the retrieved context (checkpointer, thread_id, PostgresSaver, store passed to create_agent, runtime.store, JSON documents by namespace and key), and the answer covers both short-term and long-term memory as the reference does."
+  },
+  {
+   "id": "q046",
+   "type": "ambiguous",
+   "question": "How do I make things retry automatically when they fail?",
+   "route": "docs",
+   "answer": "To make a node retry automatically in LangGraph, pass a `RetryPolicy` to `add_node` with `retry_policy=`. For example, `retry_policy=RetryPolicy(max_attempts=3)` [1].\n\nBy default, the policy retries on any exception except a set of built-in types such as `ValueError`, `TypeError`, `RuntimeError`, and `OSError`. For HTTP exceptions from libraries like `requests` and `httpx`, it only retries on 5xx status codes [1].\n\nYou can tune the behavior with these parameters: `max_attempts` (default 3, including the first attempt), `initial_interval` (default 0.5s), `backoff_factor` (default 2.0), `max_interval` (default 128.0s), `jitter` (default True), and `retry_on`, which accepts exception types or a callable [1].\n\n```python\nfrom langgraph.types import RetryPolicy, default_retry_on\n\ndef custom_retry_on(exc: BaseException) -> bool:\n    if isinstance(exc, MyCustomError):\n        return False\n    return default_retry_on(exc)\n\nbuilder.add_node(\n    \"call_api\",\n    call_api,\n    retry_policy=RetryPolicy(max_attempts=3, retry_on=custom_retry_on),\n)\n```\n[1]\n\nTo apply the same policy to many nodes, use `set_node_defaults` with `retry_policy=` (requires `langgraph>=1.2`). Per-node values passed to `add_node()` override these defaults [2].\n\nFor model calls, LangChain's `ModelRetryMiddleware` retries failed model calls with exponential backoff (`max_retries`, `backoff_factor`, `initial_delay`) [3]. For tool calls, use `ToolRetryMiddleware`, which works the same way and can be limited to specific tools with `tools=` [4].\n\nThe sources do not cover the `with_retry` runnable approach, so I can't describe it.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Fault tolerance",
+     "section": "Fault tolerance > Retries",
+     "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance"
+    },
+    {
+     "n": 2,
+     "title": "Fault tolerance",
+     "section": "Fault tolerance",
+     "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance"
+    },
+    {
+     "n": 3,
+     "title": "Prebuilt middleware",
+     "section": "Prebuilt middleware > Provider-agnostic middleware > Model retry",
+     "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+    },
+    {
+     "n": 4,
+     "title": "Prebuilt middleware",
+     "section": "Prebuilt middleware > Provider-agnostic middleware > Tool retry",
+     "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 21591.77523599999,
+   "llm_calls": 4,
+   "input_tokens": 21088,
+   "output_tokens": 1480,
+   "cost_usd": 0.004472,
+   "client_overhead_ms": 7553.2,
+   "latency_ms_excl_client": 14038.57523599999,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim traces to the retrieved context, and the answer covers the reference's key points: RetryPolicy on add_node with defaults and exclusions, plus ModelRetryMiddleware and ToolRetryMiddleware for agents."
+  },
+  {
+   "id": "q047",
+   "type": "ambiguous",
+   "question": "How do I cap how many steps my agent can take?",
+   "route": "docs",
+   "answer": "To cap how many steps an agent can take, set a recursion limit. LangGraph raises `GraphRecursionError` after that many supersteps, so you can catch and handle it [5]. Pass the limit in the config when invoking or streaming the graph [2]:\n\n```python\ngraph.invoke({...}, {\"recursion_limit\": 1000})\n```\n\n[1]\n\nFor agents built with `create_agent`, the default limit is 9,999 steps. For production agents, pass a lower `recursion_limit` in the invoke config, or cap model calls with `ModelCallLimitMiddleware` [3]. To limit tool calls specifically, use `ToolCallLimitMiddleware`, which can set `thread_limit` (across a conversation) and `run_limit` (per invocation), globally or for a specific tool [4].\n\nTo stop before the limit is hit rather than erroring, use `RemainingSteps` inside the graph to route to a completion path [5].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "GRAPH_RECURSION_LIMIT",
+     "section": "GRAPH_RECURSION_LIMIT",
+     "url": "https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT"
+    },
+    {
+     "n": 2,
+     "title": "Build sequences, branches, and loops",
+     "section": "Build sequences, branches, and loops > Create and control loops",
+     "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow"
+    },
+    {
+     "n": 3,
+     "title": "Agents",
+     "section": "Agents > Configure the harness > Context management",
+     "url": "https://docs.langchain.com/oss/python/langchain/agents"
+    },
+    {
+     "n": 4,
+     "title": "Prebuilt middleware",
+     "section": "Prebuilt middleware > Provider-agnostic middleware > Tool call limit",
+     "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+    },
+    {
+     "n": 5,
+     "title": "Build sequences, branches, and loops",
+     "section": "Build sequences, branches, and loops > Create and control loops > Impose a recursion limit",
+     "url": "https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 89177.32850300001,
+   "llm_calls": 4,
+   "input_tokens": 20775,
+   "output_tokens": 1207,
+   "cost_usd": 0.004273,
+   "client_overhead_ms": 77471.8,
+   "latency_ms_excl_client": 11705.528503000009,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim in the answer (recursion limit and GraphRecursionError, the 9,999 default, ModelCallLimitMiddleware, ToolCallLimitMiddleware with thread_limit/run_limit, and RemainingSteps) is backed by the retrieved context, and it covers the recursion limit and both middleware options from the reference. It is a little less specific on ModelCallLimitMiddleware's run_limit and thread_limit options."
+  },
+  {
+   "id": "q048",
+   "type": "ambiguous",
+   "question": "How do I make the agent wait for my approval before it runs a tool?",
+   "route": "docs",
+   "answer": "Use `HumanInTheLoopMiddleware` in LangChain, or the `interrupt_on` parameter in Deep Agents. Map each tool name to a config: `True` enables review with approve, edit, reject, and respond; `False` disables it for that tool [1][3]. Pass a checkpointer and a `thread_id`, because the run pauses and resumes on that thread [4].\n\n```python\nagent = create_agent(\n    model=\"gpt-6.1-sol\",\n    tools=[search_tool, send_email_tool, delete_database_tool],\n    middleware=[\n        HumanInTheLoopMiddleware(\n            interrupt_on={\n                \"send_email\": True,\n                \"delete_database\": True,\n                \"search\": False,\n            }\n        ),\n    ],\n    checkpointer=InMemorySaver(),\n)\nconfig = {\"configurable\": {\"thread_id\": \"some_id\"}}\nresult = agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"Send an email to the team\"}]}, config=config)\nresult = agent.invoke(Command(resume={\"decisions\": [{\"type\": \"approve\"}]}), config=config)\n```\n[4]\n\nThe agent pauses before each gated tool call, the checkpointer saves its state, and your app resumes it with a `Command(resume=...)` containing a decision [1]. Per-call mode requires `langchain>=1.4.6`; batched mode is the default, and Deep Agents uses batched mode [1].\n\nThe sources do not show how to build the reviewer UI or how the resume payload differs between batched and per-call modes beyond the examples above.",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Human-in-the-loop overview",
+     "section": "Human-in-the-loop overview",
+     "url": "https://docs.langchain.com/oss/python/concepts/human-in-the-loop"
+    },
+    {
+     "n": 3,
+     "title": "Human-in-the-loop",
+     "section": "Human-in-the-loop",
+     "url": "https://docs.langchain.com/oss/python/deepagents/human-in-the-loop"
+    },
+    {
+     "n": 4,
+     "title": "Guardrails",
+     "section": "Guardrails > Built-in guardrails > Human-in-the-loop",
+     "url": "https://docs.langchain.com/oss/python/langchain/guardrails"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 22333.292016999963,
+   "llm_calls": 4,
+   "input_tokens": 19248,
+   "output_tokens": 1580,
+   "cost_usd": 0.004154,
+   "client_overhead_ms": 8505.3,
+   "latency_ms_excl_client": 13827.992016999964,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "The answer's claims all match the context (HumanInTheLoopMiddleware, interrupt_on, checkpointer and thread_id, Command(resume), and the batched and per-call notes). It leaves out the custom LangGraph option, where you call interrupt() inside the tool, so it covers only two of the reference's three frameworks."
+  },
+  {
+   "id": "q049",
+   "type": "ambiguous",
+   "question": "How do skills work?",
+   "route": "docs",
+   "answer": "Skills package domain expertise (workflows, best practices, scripts, reference docs) into reusable directories that the agent discovers and reads only when relevant [1]. Skills use progressive disclosure in three levels [2]:\n\n- **Metadata:** At startup, the agent sees only each skill's `name` and `description` from the `SKILL.md` frontmatter [1][2].\n- **Instructions:** When a skill is invoked, the full `SKILL.md` body is loaded, read via `read_file` [2].\n- **Resources:** Supporting files under `scripts/`, `references/`, and `assets/` load only when the instructions reference them [2].\n\nWhen a task matches a skill's description, the agent reads the skill file and follows its instructions [1]. You can also invoke a skill directly in a session with `/skill:<name>` [1]. Skills are loaded from several directories, and when duplicate names exist, later-precedence directories override earlier ones [1].\n\nThe sources do not describe how to write effective skills beyond keeping each skill focused on a single workflow and moving detailed reference material into separate files [3].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Memory and Skills",
+     "section": "Memory and Skills > Skills",
+     "url": "https://docs.langchain.com/oss/python/deepagents/code/memory-and-skills"
+    },
+    {
+     "n": 2,
+     "title": "Skills",
+     "section": "Skills > How skills work",
+     "url": "https://docs.langchain.com/oss/python/deepagents/skills"
+    },
+    {
+     "n": 3,
+     "title": "Context engineering in Deep Agents",
+     "section": "Context engineering in Deep Agents > Input context > Skills",
+     "url": "https://docs.langchain.com/oss/python/deepagents/context-engineering"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 17540.858284000024,
+   "llm_calls": 4,
+   "input_tokens": 23493,
+   "output_tokens": 1188,
+   "cost_usd": 0.004807,
+   "client_overhead_ms": 6951.0,
+   "latency_ms_excl_client": 10589.858284000024,
+   "faithfulness": 1.0,
+   "relevance": 0.5,
+   "judge_rationale": "Every claim is supported by the context, and it correctly explains the Deep Agents progressive disclosure of SKILL.md files. It omits SkillsMiddleware and the plain-LangChain multi-agent skills pattern (a load_skill tool) that the reference gives as a second reading."
+  },
+  {
+   "id": "q050",
+   "type": "ambiguous",
+   "question": "How do I connect an MCP server?",
+   "route": "docs",
+   "answer": "**With LangChain agents:** Install the MCP extra with `pip install \"langchain[mcp]\"` [2]. Then open an `MCPAdapter`, call `list_tools()` to discover the server's tools, and build the agent inside that context [2]. The target can be a URL, a `Path`, an in-process server, an `MCPConfig` dict, or a prebuilt `fastmcp.Client` [1]. The `langchain.mcp` namespace is in beta and requires `langchain[mcp]>=1.4.0` [2].\n\n**With Deep Agents Code:** Add servers to a `.mcp.json` file, either at the user level (`~/.deepagents/.mcp.json`) or the project level (`.mcp.json`) [3]. For example:\n\n```json\n{\n    \"mcpServers\": {\n        \"docs-langchain\": {\n            \"type\": \"http\",\n            \"url\": \"https://docs.langchain.com/mcp\"\n        }\n    }\n}\n```\n\nLaunch `dcode` and it connects to each server at startup [3].\n\nThe sources don't include a full Python code example for `MCPAdapter`. They also don't cover OAuth, stdio, or SSE configuration fields beyond a pointer to the configuration format [3].",
+   "refused": false,
+   "citations": [
+    {
+     "n": 1,
+     "title": "Migrate from langchain-mcp-adapters",
+     "section": "Migrate from langchain-mcp-adapters > Client > Client methods",
+     "url": "https://docs.langchain.com/oss/python/migrate/langchain-mcp-adapters"
+    },
+    {
+     "n": 2,
+     "title": "Model Context Protocol (MCP)",
+     "section": "Model Context Protocol (MCP)",
+     "url": "https://docs.langchain.com/oss/python/langchain/mcp/index"
+    },
+    {
+     "n": 3,
+     "title": "MCP tools",
+     "section": "MCP tools",
+     "url": "https://docs.langchain.com/oss/python/deepagents/code/mcp-tools"
+    }
+   ],
+   "citation_hit": true,
+   "latency_ms": 20868.840261999936,
+   "llm_calls": 4,
+   "input_tokens": 16665,
+   "output_tokens": 2016,
+   "cost_usd": 0.003856,
+   "client_overhead_ms": 7997.0,
+   "latency_ms_excl_client": 12871.840261999936,
+   "faithfulness": 1.0,
+   "relevance": 1.0,
+   "judge_rationale": "Every claim in the answer is supported by the retrieved context, and it covers both readings from the reference: the LangChain MCPAdapter path (install, list_tools, beta, >=1.4.0) and the Deep Agents Code .mcp.json path (user and project level, tools discovered at startup)."
+  }
+ ],
+ "errors": []
+}
