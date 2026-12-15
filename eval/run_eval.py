@@ -244,7 +244,7 @@ def is_refusal(answer: str) -> bool:
     return answer.strip().lower().startswith("i don't know")
 
 
-def e2e(limit: int | None = None) -> dict:
+def e2e(limit: int | None = None, workers: int = 1) -> dict:
     from langgraph.checkpoint.memory import InMemorySaver
 
     from agent.graph import build_graph
@@ -261,15 +261,18 @@ def e2e(limit: int | None = None) -> dict:
     graph = build_graph(llm, retriever, InMemorySaver(), s)
     rows = load_golden()[:limit] if limit else load_golden()
 
-    out = []
-    for r in rows:
+    def run_one(r: dict) -> dict:
         tracker = UsageTracker()
         cfg = {
             "configurable": {"thread_id": f"eval-{uuid.uuid4().hex[:8]}"},
             "callbacks": [tracker],
         }
         t0 = time.perf_counter()
-        graph.invoke({"messages": [HumanMessage(r["question"])]}, cfg)
+        try:
+            graph.invoke({"messages": [HumanMessage(r["question"])]}, cfg)
+        except Exception as e:  # report, don't hide: counted in the summary as agent_errors
+            log.warning("eval.agent_failed", id=r["id"], error=str(e)[:300])
+            return {"id": r["id"], "error": str(e)[:300]}
         latency = (time.perf_counter() - t0) * 1000
         st = graph.get_state(cfg).values
         answer, route = st.get("answer", ""), st.get("route")
@@ -292,12 +295,25 @@ def e2e(limit: int | None = None) -> dict:
         }
         rec["latency_ms_excl_client"] = latency - rec["client_overhead_ms"]
         if r["type"] != "unanswerable" and route == "docs" and not rec["refused"]:
-            v = judge(judge_llm, r["question"], r["reference_answer"], format_sources(docs), answer)
-            rec.update(
-                faithfulness=v.faithfulness, relevance=v.relevance, judge_rationale=v.rationale
-            )
-        out.append(rec)
+            try:
+                v = judge(
+                    judge_llm, r["question"], r["reference_answer"], format_sources(docs), answer
+                )
+                rec.update(
+                    faithfulness=v.faithfulness, relevance=v.relevance, judge_rationale=v.rationale
+                )
+            except Exception as e:  # one judge failure must not sink the whole run
+                rec["judge_error"] = str(e)[:300]
+                log.warning("eval.judge_failed", id=r["id"], error=rec["judge_error"])
         log.info("eval.e2e", id=r["id"], route=route, refused=rec["refused"], ms=round(latency))
+        return rec
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(run_one, rows))
+    out = [x for x in results if "error" not in x]
+    errors = [x for x in results if "error" in x]
 
     answerable = [x for x in out if x["type"] in ("factual", "multi_hop")]
     unanswerable = [x for x in out if x["type"] == "unanswerable"]
@@ -310,11 +326,15 @@ def e2e(limit: int | None = None) -> dict:
 
     summary = {
         "n": len(out),
+        "agent_errors": len(errors),
+        "judge_errors": sum("judge_error" in x for x in out),
         "faithfulness": avg(judged, "faithfulness"),
         "relevance_answered": avg(judged, "relevance"),
         # relevance where a refusal on an answerable question counts as 0
         "relevance_all_answerable": (
-            mean([x.get("relevance", 0.0) for x in answerable]) if answerable else None
+            mean([x.get("relevance", 0.0) for x in answerable if "judge_error" not in x])
+            if answerable
+            else None
         ),
         "relevance_factual": avg(by_type("factual"), "relevance"),
         "relevance_multi_hop": avg(by_type("multi_hop"), "relevance"),
@@ -354,6 +374,7 @@ def e2e(limit: int | None = None) -> dict:
 
     table = (
         "| Metric | Value |\n|---|---|\n"
+        f"| Questions run / agent errors / judge errors | {len(out) + len(errors)} / {len(errors)} / {summary['judge_errors']} |\n"
         f"| Faithfulness (judged answers, n={len(judged)}) | {f(summary['faithfulness'])} |\n"
         f"| Answer relevance, answered questions | {f(summary['relevance_answered'])} |\n"
         f"| Answer relevance, all factual + multi-hop (refusal = 0) | {f(summary['relevance_all_answerable'])} |\n"
@@ -377,9 +398,11 @@ def e2e(limit: int | None = None) -> dict:
             "embedding_model": s.embedding_model,
             "reranker_model": s.reranker_model,
             "final_top_k": s.final_top_k,
+            "concurrent_questions": workers,
         },
         "summary": summary,
         "per_question": out,
+        "errors": errors,
     }
     _save("e2e_latest", payload, table)
     return payload
@@ -393,13 +416,14 @@ def main() -> None:
     sub.add_parser("rerank-sweep")
     e = sub.add_parser("e2e")
     e.add_argument("--limit", type=int)
+    e.add_argument("--workers", type=int, default=1, help="questions run concurrently")
     args = ap.parse_args()
     if args.cmd == "retrieval":
         res = retrieval_ablation(with_rewrite=not args.no_rewrite)
     elif args.cmd == "rerank-sweep":
         res = rerank_sweep()
     else:
-        res = e2e(args.limit)
+        res = e2e(args.limit, args.workers)
     print(json.dumps(res["summary"], indent=1))
 
 
